@@ -116,6 +116,10 @@
     "LPA-LON26NOV-LNGVC-004": {
       "c": "LON26NOV-LNGVC",
       "h": "e6e35beef3932e2aead78eafd1eaed69c1375e280ea3aaf972f276168bda6a2b"
+    },
+    "LPA-LON26NOV-LNGVC-005": {
+      "c": "LON26NOV-LNGVC",
+      "h": "82bab7a18cc825bfed567497bdacb17611f460e39c550f56f2482343ee40f3c1"
     }
   }
 }
