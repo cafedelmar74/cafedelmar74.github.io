@@ -2399,42 +2399,22 @@
       "session_status": "scheduled"
     },
     {
-      "course_session_id": "renewable-energy-economics-finance-s3",
+      "course_session_id": "renewable-energy-economics-finance-s7",
       "course_id": "renewable-energy-economics-finance",
-      "course_start_date": "2027-01-18",
-      "course_end_date": "2027-01-20",
-      "course_location": "London",
+      "course_start_date": "2027-01-26",
+      "course_end_date": "2027-01-28",
+      "course_location": "Aberdeen",
       "course_country": "United Kingdom",
       "delivery_format": "in_person",
       "session_status": "scheduled"
     },
     {
-      "course_session_id": "renewable-energy-economics-finance-s4",
+      "course_session_id": "renewable-energy-economics-finance-s8",
       "course_id": "renewable-energy-economics-finance",
-      "course_start_date": "2027-04-12",
-      "course_end_date": "2027-04-14",
-      "course_location": "Cape Town",
-      "course_country": "South Africa",
-      "delivery_format": "in_person",
-      "session_status": "scheduled"
-    },
-    {
-      "course_session_id": "renewable-energy-economics-finance-s5",
-      "course_id": "renewable-energy-economics-finance",
-      "course_start_date": "2027-07-19",
-      "course_end_date": "2027-07-21",
-      "course_location": "Singapore",
-      "course_country": "Singapore",
-      "delivery_format": "in_person",
-      "session_status": "scheduled"
-    },
-    {
-      "course_session_id": "renewable-energy-economics-finance-s6",
-      "course_id": "renewable-energy-economics-finance",
-      "course_start_date": "2027-10-11",
-      "course_end_date": "2027-10-13",
-      "course_location": "Riyadh",
-      "course_country": "Saudi Arabia",
+      "course_start_date": "2027-03-15",
+      "course_end_date": "2027-03-17",
+      "course_location": "Aberdeen",
+      "course_country": "United Kingdom",
       "delivery_format": "in_person",
       "session_status": "scheduled"
     },
