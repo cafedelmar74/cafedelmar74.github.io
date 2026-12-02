@@ -255,7 +255,6 @@ var LPA_COURSES = [
     course_category:       'power_renewables',
     calendar_category:     'renewables',
     calendar_tag_override: 'Renewable Energy',
-    offers_on_request:     true,
     page_path:             '/course-corporate-power-purchase-agreements.html',
     status:                'active'
   },
@@ -274,7 +273,6 @@ var LPA_COURSES = [
     course_category:       'power_renewables',
     calendar_category:     'renewables',
     calendar_tag_override: 'Renewable Energy',
-    offers_on_request:     true,
     page_path:             '/course-hydrogen-economics-business-models.html',
     status:                'active'
   },
@@ -284,7 +282,6 @@ var LPA_COURSES = [
     course_category:       'power_renewables',
     calendar_category:     'renewables',
     calendar_tag_override: 'Renewable Energy',
-    offers_on_request:     true,
     page_path:             '/course-ipps-power-project-contracts.html',
     status:                'active'
   },
@@ -2039,42 +2036,22 @@ var LPA_SESSIONS = [
     session_status:     'scheduled'
   },
   {
-    course_session_id: 'corporate-power-purchase-agreements-s2',
+    course_session_id: 'corporate-power-purchase-agreements-s6',
     course_id:          'corporate-power-purchase-agreements',
-    course_start_date:  '2027-02-22',
-    course_end_date:    '2027-02-24',
-    course_location:    'London',
+    course_start_date:  '2027-01-18',
+    course_end_date:    '2027-01-20',
+    course_location:    'Aberdeen',
     course_country:     'United Kingdom',
     delivery_format:    'in_person',
     session_status:     'scheduled'
   },
   {
-    course_session_id: 'corporate-power-purchase-agreements-s3',
+    course_session_id: 'corporate-power-purchase-agreements-s7',
     course_id:          'corporate-power-purchase-agreements',
-    course_start_date:  '2027-05-17',
-    course_end_date:    '2027-05-19',
-    course_location:    'Houston',
-    course_country:     'United States',
-    delivery_format:    'in_person',
-    session_status:     'scheduled'
-  },
-  {
-    course_session_id: 'corporate-power-purchase-agreements-s4',
-    course_id:          'corporate-power-purchase-agreements',
-    course_start_date:  '2027-10-04',
-    course_end_date:    '2027-10-06',
-    course_location:    'Singapore',
-    course_country:     'Singapore',
-    delivery_format:    'in_person',
-    session_status:     'scheduled'
-  },
-  {
-    course_session_id: 'corporate-power-purchase-agreements-s5',
-    course_id:          'corporate-power-purchase-agreements',
-    course_start_date:  '2027-12-13',
-    course_end_date:    '2027-12-15',
-    course_location:    'Riyadh',
-    course_country:     'Saudi Arabia',
+    course_start_date:  '2027-02-15',
+    course_end_date:    '2027-02-17',
+    course_location:    'Aberdeen',
+    course_country:     'United Kingdom',
     delivery_format:    'in_person',
     session_status:     'scheduled'
   },
@@ -2099,52 +2076,22 @@ var LPA_SESSIONS = [
     session_status:     'scheduled'
   },
   {
-    course_session_id: 'grid-scale-bess-technology-markets-project-finance-s3',
+    course_session_id: 'grid-scale-bess-technology-markets-project-finance-s8',
     course_id:          'grid-scale-bess-technology-markets-project-finance',
-    course_start_date:  '2027-02-03',
-    course_end_date:    '2027-02-04',
-    course_location:    'Johannesburg',
-    course_country:     'South Africa',
-    delivery_format:    'in_person',
-    session_status:     'scheduled'
-  },
-  {
-    course_session_id: 'grid-scale-bess-technology-markets-project-finance-s4',
-    course_id:          'grid-scale-bess-technology-markets-project-finance',
-    course_start_date:  '2027-05-03',
-    course_end_date:    '2027-05-04',
-    course_location:    'Santiago',
-    course_country:     'Chile',
-    delivery_format:    'in_person',
-    session_status:     'scheduled'
-  },
-  {
-    course_session_id: 'grid-scale-bess-technology-markets-project-finance-s5',
-    course_id:          'grid-scale-bess-technology-markets-project-finance',
-    course_start_date:  '2027-06-21',
-    course_end_date:    '2027-06-22',
-    course_location:    'Singapore',
-    course_country:     'Singapore',
-    delivery_format:    'in_person',
-    session_status:     'scheduled'
-  },
-  {
-    course_session_id: 'grid-scale-bess-technology-markets-project-finance-s6',
-    course_id:          'grid-scale-bess-technology-markets-project-finance',
-    course_start_date:  '2027-09-20',
-    course_end_date:    '2027-09-21',
-    course_location:    'London',
+    course_start_date:  '2027-02-08',
+    course_end_date:    '2027-02-10',
+    course_location:    'Aberdeen',
     course_country:     'United Kingdom',
     delivery_format:    'in_person',
     session_status:     'scheduled'
   },
   {
-    course_session_id: 'grid-scale-bess-technology-markets-project-finance-s7',
+    course_session_id: 'grid-scale-bess-technology-markets-project-finance-s9',
     course_id:          'grid-scale-bess-technology-markets-project-finance',
-    course_start_date:  '2027-10-25',
-    course_end_date:    '2027-10-26',
-    course_location:    'Riyadh',
-    course_country:     'Saudi Arabia',
+    course_start_date:  '2027-03-15',
+    course_end_date:    '2027-03-17',
+    course_location:    'Aberdeen',
+    course_country:     'United Kingdom',
     delivery_format:    'in_person',
     session_status:     'scheduled'
   },
@@ -2160,42 +2107,22 @@ var LPA_SESSIONS = [
     session_status:     'scheduled'
   },
   {
-    course_session_id: 'hydrogen-economics-business-models-s2',
+    course_session_id: 'hydrogen-economics-business-models-s6',
     course_id:          'hydrogen-economics-business-models',
-    course_start_date:  '2027-04-05',
-    course_end_date:    '2027-04-08',
-    course_location:    'Rotterdam',
-    course_country:     'Netherlands',
+    course_start_date:  '2027-02-01',
+    course_end_date:    '2027-02-04',
+    course_location:    'Aberdeen',
+    course_country:     'United Kingdom',
     delivery_format:    'in_person',
     session_status:     'scheduled'
   },
   {
-    course_session_id: 'hydrogen-economics-business-models-s3',
+    course_session_id: 'hydrogen-economics-business-models-s7',
     course_id:          'hydrogen-economics-business-models',
-    course_start_date:  '2027-06-07',
-    course_end_date:    '2027-06-10',
-    course_location:    'Tokyo',
-    course_country:     'Japan',
-    delivery_format:    'in_person',
-    session_status:     'scheduled'
-  },
-  {
-    course_session_id: 'hydrogen-economics-business-models-s4',
-    course_id:          'hydrogen-economics-business-models',
-    course_start_date:  '2027-08-16',
-    course_end_date:    '2027-08-19',
-    course_location:    'Houston',
-    course_country:     'United States',
-    delivery_format:    'in_person',
-    session_status:     'scheduled'
-  },
-  {
-    course_session_id: 'hydrogen-economics-business-models-s5',
-    course_id:          'hydrogen-economics-business-models',
-    course_start_date:  '2027-10-04',
-    course_end_date:    '2027-10-07',
-    course_location:    'Riyadh',
-    course_country:     'Saudi Arabia',
+    course_start_date:  '2027-03-01',
+    course_end_date:    '2027-03-04',
+    course_location:    'Aberdeen',
+    course_country:     'United Kingdom',
     delivery_format:    'in_person',
     session_status:     'scheduled'
   },
@@ -2222,42 +2149,22 @@ var LPA_SESSIONS = [
     session_status:     'scheduled'
   },
   {
-    course_session_id: 'ipps-power-project-contracts-s3',
+    course_session_id: 'ipps-power-project-contracts-s7',
     course_id:          'ipps-power-project-contracts',
-    course_start_date:  '2027-03-01',
-    course_end_date:    '2027-03-04',
-    course_location:    'London',
+    course_start_date:  '2027-01-18',
+    course_end_date:    '2027-01-21',
+    course_location:    'Aberdeen',
     course_country:     'United Kingdom',
     delivery_format:    'in_person',
     session_status:     'scheduled'
   },
   {
-    course_session_id: 'ipps-power-project-contracts-s4',
+    course_session_id: 'ipps-power-project-contracts-s8',
     course_id:          'ipps-power-project-contracts',
-    course_start_date:  '2027-06-21',
-    course_end_date:    '2027-06-24',
-    course_location:    'Cairo',
-    course_country:     'Egypt',
-    delivery_format:    'in_person',
-    session_status:     'scheduled'
-  },
-  {
-    course_session_id: 'ipps-power-project-contracts-s5',
-    course_id:          'ipps-power-project-contracts',
-    course_start_date:  '2027-08-16',
-    course_end_date:    '2027-08-19',
-    course_location:    'Bangkok',
-    course_country:     'Thailand',
-    delivery_format:    'in_person',
-    session_status:     'scheduled'
-  },
-  {
-    course_session_id: 'ipps-power-project-contracts-s6',
-    course_id:          'ipps-power-project-contracts',
-    course_start_date:  '2027-11-15',
-    course_end_date:    '2027-11-18',
-    course_location:    'Riyadh',
-    course_country:     'Saudi Arabia',
+    course_start_date:  '2027-03-01',
+    course_end_date:    '2027-03-04',
+    course_location:    'Aberdeen',
+    course_country:     'United Kingdom',
     delivery_format:    'in_person',
     session_status:     'scheduled'
   },
@@ -2444,10 +2351,10 @@ var LPA_SESSIONS = [
     session_status:     'scheduled'
   },
   {
-    course_session_id: 'renewable-energy-economics-finance-s7',
+    course_session_id: 'renewable-energy-economics-finance-s9',
     course_id:          'renewable-energy-economics-finance',
-    course_start_date:  '2027-01-26',
-    course_end_date:    '2027-01-28',
+    course_start_date:  '2027-02-01',
+    course_end_date:    '2027-02-03',
     course_location:    'Aberdeen',
     course_country:     'United Kingdom',
     delivery_format:    'in_person',
