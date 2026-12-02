@@ -324,7 +324,6 @@ var LPA_COURSES = [
     course_category:       'power_renewables',
     calendar_category:     'renewables',
     calendar_tag_override: 'Renewable Energy',
-    offers_on_request:     true,
     page_path:             '/course-renewable-energy-economics-finance.html',
     status:                'active'
   },
