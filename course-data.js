@@ -2050,7 +2050,7 @@ var LPA_SESSIONS = [
     course_id:          'corporate-power-purchase-agreements',
     course_start_date:  '2027-02-15',
     course_end_date:    '2027-02-17',
-    course_location:    'Aberdeen',
+    course_location:    'Edinburgh',
     course_country:     'United Kingdom',
     delivery_format:    'in_person',
     session_status:     'scheduled'
@@ -2080,7 +2080,7 @@ var LPA_SESSIONS = [
     course_id:          'grid-scale-bess-technology-markets-project-finance',
     course_start_date:  '2027-02-08',
     course_end_date:    '2027-02-10',
-    course_location:    'Aberdeen',
+    course_location:    'Edinburgh',
     course_country:     'United Kingdom',
     delivery_format:    'in_person',
     session_status:     'scheduled'
@@ -2111,7 +2111,7 @@ var LPA_SESSIONS = [
     course_id:          'hydrogen-economics-business-models',
     course_start_date:  '2027-02-01',
     course_end_date:    '2027-02-04',
-    course_location:    'Aberdeen',
+    course_location:    'Edinburgh',
     course_country:     'United Kingdom',
     delivery_format:    'in_person',
     session_status:     'scheduled'
@@ -2163,7 +2163,7 @@ var LPA_SESSIONS = [
     course_id:          'ipps-power-project-contracts',
     course_start_date:  '2027-03-01',
     course_end_date:    '2027-03-04',
-    course_location:    'Aberdeen',
+    course_location:    'Edinburgh',
     course_country:     'United Kingdom',
     delivery_format:    'in_person',
     session_status:     'scheduled'
@@ -2365,7 +2365,7 @@ var LPA_SESSIONS = [
     course_id:          'renewable-energy-economics-finance',
     course_start_date:  '2027-03-15',
     course_end_date:    '2027-03-17',
-    course_location:    'Aberdeen',
+    course_location:    'Edinburgh',
     course_country:     'United Kingdom',
     delivery_format:    'in_person',
     session_status:     'scheduled'
