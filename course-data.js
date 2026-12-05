@@ -317,7 +317,7 @@ var LPA_COURSES = [
   },
   {
     course_id:             'renewable-energy-economics-finance',
-    course_name:           'Renewable Energy Economics and Finance',
+    course_name:           'Renewable Energy Economics, Finance & Investment Strategy',
     course_category:       'power_renewables',
     calendar_category:     'renewables',
     calendar_tag_override: 'Renewable Energy',
