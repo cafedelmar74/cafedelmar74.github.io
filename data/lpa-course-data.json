@@ -2033,21 +2033,27 @@
       "course_session_id": "grid-scale-bess-technology-markets-project-finance-s8",
       "course_id": "grid-scale-bess-technology-markets-project-finance",
       "course_start_date": "2027-02-08",
-      "course_end_date": "2027-02-10",
+      "course_end_date": "2027-02-09",
       "course_location": "Edinburgh",
       "course_country": "United Kingdom",
       "delivery_format": "in_person",
-      "session_status": "scheduled"
+      "session_status": "scheduled",
+      "session_programme": "scotland_energy_transition",
+      "session_fee_gbp": 2250,
+      "session_duration_days": 2
     },
     {
       "course_session_id": "grid-scale-bess-technology-markets-project-finance-s9",
       "course_id": "grid-scale-bess-technology-markets-project-finance",
       "course_start_date": "2027-03-15",
-      "course_end_date": "2027-03-17",
+      "course_end_date": "2027-03-16",
       "course_location": "Aberdeen",
       "course_country": "United Kingdom",
       "delivery_format": "in_person",
-      "session_status": "scheduled"
+      "session_status": "scheduled",
+      "session_programme": "scotland_energy_transition",
+      "session_fee_gbp": 2250,
+      "session_duration_days": 2
     },
     {
       "course_session_id": "hydrogen-economics-business-models-s1",
@@ -2064,21 +2070,27 @@
       "course_session_id": "hydrogen-economics-business-models-s6",
       "course_id": "hydrogen-economics-business-models",
       "course_start_date": "2027-02-01",
-      "course_end_date": "2027-02-04",
+      "course_end_date": "2027-02-03",
       "course_location": "Edinburgh",
       "course_country": "United Kingdom",
       "delivery_format": "in_person",
-      "session_status": "scheduled"
+      "session_status": "scheduled",
+      "session_programme": "scotland_energy_transition",
+      "session_fee_gbp": 2450,
+      "session_duration_days": 3
     },
     {
       "course_session_id": "hydrogen-economics-business-models-s7",
       "course_id": "hydrogen-economics-business-models",
       "course_start_date": "2027-03-01",
-      "course_end_date": "2027-03-04",
+      "course_end_date": "2027-03-03",
       "course_location": "Aberdeen",
       "course_country": "United Kingdom",
       "delivery_format": "in_person",
-      "session_status": "scheduled"
+      "session_status": "scheduled",
+      "session_programme": "scotland_energy_transition",
+      "session_fee_gbp": 2450,
+      "session_duration_days": 3
     },
     {
       "course_session_id": "ipps-power-project-contracts-s1",
@@ -2106,21 +2118,27 @@
       "course_session_id": "ipps-power-project-contracts-s7",
       "course_id": "ipps-power-project-contracts",
       "course_start_date": "2027-01-18",
-      "course_end_date": "2027-01-21",
+      "course_end_date": "2027-01-20",
       "course_location": "Aberdeen",
       "course_country": "United Kingdom",
       "delivery_format": "in_person",
-      "session_status": "scheduled"
+      "session_status": "scheduled",
+      "session_programme": "scotland_energy_transition",
+      "session_fee_gbp": 2450,
+      "session_duration_days": 3
     },
     {
       "course_session_id": "ipps-power-project-contracts-s8",
       "course_id": "ipps-power-project-contracts",
       "course_start_date": "2027-03-01",
-      "course_end_date": "2027-03-04",
+      "course_end_date": "2027-03-03",
       "course_location": "Edinburgh",
       "course_country": "United Kingdom",
       "delivery_format": "in_person",
-      "session_status": "scheduled"
+      "session_status": "scheduled",
+      "session_programme": "scotland_energy_transition",
+      "session_fee_gbp": 2450,
+      "session_duration_days": 3
     },
     {
       "course_session_id": "ipps-power-project-finance-s1",
@@ -2312,7 +2330,10 @@
       "course_location": "Aberdeen",
       "course_country": "United Kingdom",
       "delivery_format": "in_person",
-      "session_status": "scheduled"
+      "session_status": "scheduled",
+      "session_programme": "scotland_energy_transition",
+      "session_fee_gbp": 2450,
+      "session_duration_days": 3
     },
     {
       "course_session_id": "renewable-energy-economics-finance-s8",
@@ -2322,7 +2343,10 @@
       "course_location": "Edinburgh",
       "course_country": "United Kingdom",
       "delivery_format": "in_person",
-      "session_status": "scheduled"
+      "session_status": "scheduled",
+      "session_programme": "scotland_energy_transition",
+      "session_fee_gbp": 2450,
+      "session_duration_days": 3
     },
     {
       "course_session_id": "solar-power-finance-s1",

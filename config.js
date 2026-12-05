@@ -302,6 +302,20 @@ function LPA_sessionLocationLabel(session) {
   return session.course_location + ', ' + LPA_displayCountry(session.course_country);
 }
 
+// Optional session-level commercial variant (e.g. the 2027 Scotland classroom
+// sessions): session_fee_gbp (ex VAT) and session_duration_days override the
+// page's one authored fee / duration for that session only. Sessions without
+// them keep the page defaults. UK VAT at 20% is shown alongside the fee.
+function LPA_sessionFeeLabel(session) {
+  if (!session || !session.session_fee_gbp) { return ''; }
+  var gbp = function(n) { return '£' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+  return gbp(session.session_fee_gbp) + ' + VAT (' + gbp(session.session_fee_gbp * 1.2) + ' incl. VAT)';
+}
+function LPA_sessionDurationLabel(session) {
+  if (!session || !session.session_duration_days) { return ''; }
+  return session.session_duration_days + (session.session_duration_days === 1 ? ' day' : ' days');
+}
+
 var LPA_MONTH_ABBR = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function LPA_formatSessionDateRange(startISO, endISO) {
   var s = startISO.split('-').map(Number), e = endISO.split('-').map(Number);
@@ -605,9 +619,9 @@ function LPA_applyUpcomingSessionFilter(todayISO, course) {
             td.innerHTML = '<span class="session-tag" style="color:var(--amber);background:var(--amber-dim);border-color:rgba(200,135,58,.3);"></span>';
             td.firstChild.textContent = rowFmt;
           } else if (h === 'Duration') {
-            td.textContent = rowDur;
+            td.textContent = LPA_sessionDurationLabel(s) || rowDur;
           } else if (/^Fee/.test(h)) {
-            td.textContent = rowFee;
+            td.textContent = LPA_sessionFeeLabel(s) || rowFee;
           }
           tr.appendChild(td);
         });

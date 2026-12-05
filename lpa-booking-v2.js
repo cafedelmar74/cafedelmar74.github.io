@@ -192,7 +192,9 @@
       billing_address: val(ids.address || 'bkAD'),
       country: val(ids.country || 'bkCN'),
       course_category: o.courseCategory || '',
-      course_duration: o.courseDuration || '',
+      // A session-level duration (e.g. 2027 Scotland sessions) wins over the page default.
+      course_duration: (typeof LPA_sessionDurationLabel === 'function' &&
+        LPA_sessionDurationLabel(LPA_sessionById(sel.sessionId))) || o.courseDuration || '',
       page_url: window.location.href,
       submitted_at: new Date().toISOString(),
       turnstile_token: token,
