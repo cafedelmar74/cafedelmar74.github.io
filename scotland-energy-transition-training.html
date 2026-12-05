@@ -1052,7 +1052,8 @@ footer{background:#141618;border-top:1px solid rgba(255,255,255,.08);padding:72p
           <div class="fld full"><label for="f-format">Preferred format</label>
             <select id="f-format" name="format">
               <option value="">Select…</option>
-              <option value="classroom">Classroom (Aberdeen or Edinburgh)</option>
+              <option value="classroom-aberdeen">Classroom in Aberdeen</option>
+              <option value="classroom-edinburgh">Classroom in Edinburgh</option>
               <option value="virtual">Live virtual</option>
               <option value="either">Either / not sure</option>
             </select>
@@ -1296,7 +1297,7 @@ document.addEventListener('DOMContentLoaded', function () {
       course_id: known ? cid : '',
       course_name: courseRec ? courseRec.course_name : (known ? courseText : 'Scotland Energy Transition Enquiry'),
       course_category: courseRec ? courseRec.course_category : 'Enquiry',
-      preferred_delivery_option: (v('format') === 'classroom' || v('format') === 'virtual') ? v('format') : '',
+      preferred_delivery_option: v('format').indexOf('classroom') === 0 ? 'classroom' : (v('format') === 'virtual' ? 'virtual' : ''),
       lead_intent: 'individual_training',
       page_url: window.location.origin + window.location.pathname,
       submitted_at: new Date().toISOString(),
