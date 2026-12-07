@@ -112,14 +112,6 @@
   },
   "telephone": "+44-1582-516247",
   "email": "info@londonpetroacademy.co.uk",
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "5",
-    "bestRating": "5",
-    "worstRating": "1",
-    "reviewCount": "4",
-    "description": "Based on verified delegate feedback from Chevron, Oando, Petrobras and CNPC"
-  },
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Energy Training Courses",
@@ -140,12 +132,7 @@
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "London Petro Academy",
-  "url": "https://www.londonpetroacademy.co.uk",
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": {"@type": "EntryPoint","urlTemplate": "https://www.londonpetroacademy.co.uk/?s={search_term_string}"},
-    "query-input": "required name=search_term_string"
-  }
+  "url": "https://www.londonpetroacademy.co.uk"
 }
 </script>
 
@@ -170,40 +157,28 @@
 {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  "name": "Energy Training Courses",
+  "name": "Energy Training Portfolios",
   "description": "Professional training courses in upstream petroleum, downstream operations and renewable energy.",
   "url": "https://www.londonpetroacademy.co.uk/",
   "numberOfItems": 3,
   "itemListElement": [
     {
-      "@type": "Course",
+      "@type": "ListItem",
       "position": 1,
-      "name": "Upstream Petroleum Training",
-      "description": "Comprehensive upstream petroleum courses covering exploration, production sharing contracts, JV operations, fiscal regimes, gas and LNG contracts, and petroleum economics.",
-      "url": "https://www.londonpetroacademy.co.uk/upstream.html",
-      "provider": {"@type": "Organization", "name": "London Petro Academy", "url": "https://www.londonpetroacademy.co.uk/"},
-      "educationalLevel": "Professional",
-      "inLanguage": "en"
+      "name": "Upstream & Midstream Training",
+      "url": "https://www.londonpetroacademy.co.uk/upstream.html"
     },
     {
-      "@type": "Course",
+      "@type": "ListItem",
       "position": 2,
       "name": "Downstream & Trading Training",
-      "description": "Downstream and trading courses covering refining economics, crude oil evaluation, international oil supply and trading, and petroleum product markets.",
-      "url": "https://www.londonpetroacademy.co.uk/downstream-courses/",
-      "provider": {"@type": "Organization", "name": "London Petro Academy", "url": "https://www.londonpetroacademy.co.uk/"},
-      "educationalLevel": "Professional",
-      "inLanguage": "en"
+      "url": "https://www.londonpetroacademy.co.uk/downstream.html"
     },
     {
-      "@type": "Course",
+      "@type": "ListItem",
       "position": 3,
       "name": "Renewable Energy Training",
-      "description": "Renewable energy courses covering solar power finance, corporate PPAs, hydrogen economics, IPP project finance, energy storage and renewable energy auctions.",
-      "url": "https://www.londonpetroacademy.co.uk/renewable-and-power-training-courses/",
-      "provider": {"@type": "Organization", "name": "London Petro Academy", "url": "https://www.londonpetroacademy.co.uk/"},
-      "educationalLevel": "Professional",
-      "inLanguage": "en"
+      "url": "https://www.londonpetroacademy.co.uk/renewables.html"
     }
   ]
 }
@@ -1305,7 +1280,7 @@ footer{background:#141618;border-top:1px solid rgba(255,255,255,.08);padding:72p
 <!-- MOBILE MENU -->
 <div class="mob-menu" id="mobMenu">
   <button class="mob-close" onclick="toggleNav()" aria-label="Close menu">✕</button>
-  <img src="logo-white.png" alt="London Petro Academy" style="height:40px;opacity:.9;margin-bottom:16px" width="180" height="40">
+  <img src="logo-white.png" alt="London Petro Academy" style="height:40px;width:auto;opacity:.9;margin-bottom:16px" width="152" height="40">
   <a href="upstream.html">Upstream</a>
   <a href="downstream.html">Downstream</a>
   <a href="renewables.html">Renewables</a>
@@ -1553,7 +1528,7 @@ footer{background:#141618;border-top:1px solid rgba(255,255,255,.08);padding:72p
         <h3 class="del-card-title">In-House <em>Tailored</em></h3>
         <div class="del-card-rule"></div>
         <p class="del-card-desc">Fully customised programmes delivered at your workplace or any preferred venue. Content, pace and format adapted to your team's exact needs.</p>
-        <a href="inhouse.html" class="del-card-link">Learn More</a>
+        <a href="inhouse.html" class="del-card-link">Learn More<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0"> about in-house training</span></a>
       </div>
     </div>
   </div>
