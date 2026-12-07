@@ -9,7 +9,13 @@
     {
       "version": "1.0",
       "in_force_from": "2026-12-07",
+      "in_force_until": "2026-12-07",
       "url": "/booking-terms-conditions/versions/1.0/"
+    },
+    {
+      "version": "1.1",
+      "in_force_from": "2026-12-07",
+      "url": "/booking-terms-conditions/versions/1.1/"
     }
   ]
 }

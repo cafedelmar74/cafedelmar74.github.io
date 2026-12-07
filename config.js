@@ -39,7 +39,7 @@ const LPA = {
   // accept. Sent with each booking as terms_version. When the terms change,
   // archive the old page under /booking-terms-conditions/versions/<version>/
   // and raise this number in the same commit.
-  terms_version: '1.0',
+  terms_version: '1.1',
 
   // ── Step 12-C brochure endpoint (POST + JSON + Turnstile) ────────────
   // Course-page brochure requests use THIS once migrated. The n8n workflow
