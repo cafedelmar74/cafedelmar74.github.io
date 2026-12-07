@@ -3,12 +3,12 @@
   "versions": [
     {
       "version": "pre-1.0",
-      "in_force_until": null,
+      "in_force_until": "2026-12-06",
       "text": "Cancellation Policy shown on booking forms only (see /booking-terms-conditions/versions/)"
     },
     {
       "version": "1.0",
-      "in_force_from": null,
+      "in_force_from": "2026-12-07",
       "url": "/booking-terms-conditions/versions/1.0/"
     }
   ]
