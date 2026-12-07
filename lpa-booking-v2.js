@@ -59,6 +59,25 @@
   function el(id) { return document.getElementById(id); }
   function val(id) { var e = el(id); return e ? e.value.trim() : ''; }
 
+  /**
+   * Booking basis (mandatory radio group "bkBasis"). Records how the visitor
+   * describes the booking; it does NOT decide legal consumer status on its own.
+   * Third-party-funded bookings are followed up by the team to establish the
+   * contracting customer and the purpose. Values: organisation,
+   * personal_professional, personal_private, third_party_funded.
+   */
+  var BOOKING_BASIS = ['organisation', 'personal_professional', 'personal_private', 'third_party_funded'];
+  function bookingBasis() {
+    var c = document.querySelector('input[name="bkBasis"]:checked');
+    return c && BOOKING_BASIS.indexOf(c.value) !== -1 ? c.value : '';
+  }
+  document.addEventListener('change', function (e) {
+    if (e.target && e.target.name === 'bkBasis') {
+      var err = el('bkBasisErr');
+      if (err) err.style.display = 'none';
+    }
+  });
+
   function turnstileToken(container) {
     var e = container ? container.querySelector('[name="cf-turnstile-response"]') : null;
     return e && e.value ? e.value : '';
@@ -143,6 +162,16 @@
       if (!e.value.trim()) { e.classList.add('er'); ok = false; }
     });
 
+    // Booking basis: required only where the page has the question, so a page
+    // without it (none after rollout) still submits as before.
+    var basisGroup = el('bkBasisGroup');
+    var basisErr = el('bkBasisErr');
+    if (basisGroup) {
+      var hasBasis = !!bookingBasis();
+      if (basisErr) basisErr.style.display = hasBasis ? 'none' : 'block';
+      if (!hasBasis) ok = false;
+    }
+
     var termsEl = el(ids.terms || 'bkTerms');
     var termsErr = el(ids.termsErr || 'bkTermsErr');
     if (termsErr) termsErr.style.display = (termsEl && termsEl.checked) ? 'none' : 'block';
@@ -154,7 +183,8 @@
     if (!privEl || !privEl.checked) ok = false;
 
     if (!ok) {
-      var fe = document.querySelector('.bkfi.er') || document.querySelector('.er');
+      var fe = document.querySelector('.bkfi.er') || document.querySelector('.er') ||
+               (basisErr && basisErr.style.display === 'block' ? basisGroup : null);
       if (fe) fe.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
@@ -218,7 +248,9 @@
       // Booking Terms acceptance (see termsAcceptedAt above).
       terms_version: (typeof LPA !== 'undefined' && LPA.terms_version) ? String(LPA.terms_version) : '',
       terms_accepted: !!(termsEl && termsEl.checked),
-      terms_accepted_at: termsAcceptedAt || new Date().toISOString()
+      terms_accepted_at: termsAcceptedAt || new Date().toISOString(),
+      // How the visitor describes the booking (see bookingBasis above).
+      booking_basis: bookingBasis()
     };
 
     // Presentation-only context for the team email, built from the central

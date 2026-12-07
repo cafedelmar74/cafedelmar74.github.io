@@ -1559,6 +1559,15 @@ window.addEventListener('scroll',()=>{
           </div>
         </div>
         <div class="bk-sep"></div>
+        <div id="bkBasisGroup" role="radiogroup" aria-labelledby="bkBasisLbl" aria-required="true">
+          <div class="bkfl" id="bkBasisLbl">Booking basis <span class="r">*</span></div>
+            <label style="display:flex;align-items:flex-start;gap:10px;margin:0 0 8px;cursor:pointer;font-family:'Barlow',sans-serif;font-size:14px;line-height:1.45;color:#333;"><input type="radio" name="bkBasis" value="organisation" style="margin-top:3px;accent-color:#c8873a;flex:none;"> I am booking on behalf of a company or organisation.</label>
+            <label style="display:flex;align-items:flex-start;gap:10px;margin:0 0 8px;cursor:pointer;font-family:'Barlow',sans-serif;font-size:14px;line-height:1.45;color:#333;"><input type="radio" name="bkBasis" value="personal_professional" style="margin-top:3px;accent-color:#c8873a;flex:none;"> I am booking personally for professional or business purposes.</label>
+            <label style="display:flex;align-items:flex-start;gap:10px;margin:0 0 8px;cursor:pointer;font-family:'Barlow',sans-serif;font-size:14px;line-height:1.45;color:#333;"><input type="radio" name="bkBasis" value="personal_private" style="margin-top:3px;accent-color:#c8873a;flex:none;"> I am booking personally for purposes mainly outside my trade, business or profession.</label>
+            <label style="display:flex;align-items:flex-start;gap:10px;margin:0 0 8px;cursor:pointer;font-family:'Barlow',sans-serif;font-size:14px;line-height:1.45;color:#333;"><input type="radio" name="bkBasis" value="third_party_funded" style="margin-top:3px;accent-color:#c8873a;flex:none;"> My booking is funded by a third-party organisation or training fund.</label>
+          <div class="bk-terms-err2" id="bkBasisErr" style="display:none;padding-left:0">Please choose one option.</div>
+        </div>
+        <div class="bk-sep"></div>
         <div class="bk-policy2">
           <div class="bk-policy-title2">📋 Cancellation Policy</div>
           <ul class="bk-policy-list2">
