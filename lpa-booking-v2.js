@@ -35,6 +35,20 @@
     formRenderedAt = new Date().toISOString();
   };
 
+  /**
+   * Booking Terms acceptance record. Stamped when the visitor ticks the
+   * "I have read and agree to the Booking Terms & Conditions" box, cleared if
+   * they untick it. Sent with the booking as terms_accepted_at, together with
+   * terms_version (LPA.terms_version in config.js) and terms_accepted. Record
+   * only: the server never accepts or rejects a booking on these fields.
+   */
+  var termsAcceptedAt = null;
+  document.addEventListener('change', function (e) {
+    if (e.target && e.target.id === 'bkTerms') {
+      termsAcceptedAt = e.target.checked ? new Date().toISOString() : null;
+    }
+  });
+
   function endpoint() {
     if (typeof LPA === 'undefined' || !LPA.booking_webhook) {
       throw new Error('LPA.booking_webhook is not configured');
@@ -200,7 +214,11 @@
       turnstile_token: token,
       // Honeypot. Hidden from humans; bots fill it and are rejected server-side.
       fax: val(ids.fax || 'bkFax'),
-      form_rendered_at: formRenderedAt || new Date().toISOString()
+      form_rendered_at: formRenderedAt || new Date().toISOString(),
+      // Booking Terms acceptance (see termsAcceptedAt above).
+      terms_version: (typeof LPA !== 'undefined' && LPA.terms_version) ? String(LPA.terms_version) : '',
+      terms_accepted: !!(termsEl && termsEl.checked),
+      terms_accepted_at: termsAcceptedAt || new Date().toISOString()
     };
 
     // Presentation-only context for the team email, built from the central

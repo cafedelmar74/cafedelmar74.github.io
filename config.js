@@ -35,6 +35,11 @@ const LPA = {
   booking_webhook_test: 'https://n8n.srv765009.hstgr.cloud/webhook-test/lpa-booking-v2',
   booking_webhook_prod: 'https://n8n.srv765009.hstgr.cloud/webhook/lpa-booking-v2',
   get booking_webhook() { return this.booking_webhook_prod; },
+  // Version of /booking-terms-conditions/ that booking forms ask visitors to
+  // accept. Sent with each booking as terms_version. When the terms change,
+  // archive the old page under /booking-terms-conditions/versions/<version>/
+  // and raise this number in the same commit.
+  terms_version: '1.0',
 
   // ── Step 12-C brochure endpoint (POST + JSON + Turnstile) ────────────
   // Course-page brochure requests use THIS once migrated. The n8n workflow

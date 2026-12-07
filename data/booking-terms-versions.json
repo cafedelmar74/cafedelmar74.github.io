@@ -1,0 +1,15 @@
+{
+  "note": "Which Booking Terms applied to a booking: match the booking's terms_version, or, for bookings without one, its submitted_at date.",
+  "versions": [
+    {
+      "version": "pre-1.0",
+      "in_force_until": null,
+      "text": "Cancellation Policy shown on booking forms only (see /booking-terms-conditions/versions/)"
+    },
+    {
+      "version": "1.0",
+      "in_force_from": null,
+      "url": "/booking-terms-conditions/versions/1.0/"
+    }
+  ]
+}
