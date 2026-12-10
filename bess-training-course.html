@@ -194,6 +194,8 @@ h1.course-title em{font-style:italic;color:var(--amber);}
 
 /* Keep the sessions table inside narrow screens */
 @media(max-width:768px){.content-body>main{min-width:0;}table.sessions-table{display:block;overflow-x:auto;}table.sessions-table th,table.sessions-table td{padding:10px 6px;font-size:13px;letter-spacing:0;}}
+/* Darker overlay so the title stays readable over the bright battery photo */
+@media(min-width:769px){div.hero-overlay{background:linear-gradient(to top,rgba(10,11,13,.97) 0%,rgba(10,11,13,.88) 38%,rgba(10,11,13,.35) 75%,rgba(10,11,13,.25) 100%);}}
 /* Agenda */
 .agenda-day{font-family:var(--serif);font-size:24px;font-weight:400;color:var(--ink);margin:32px 0 14px;}
 .agenda-time{font-family:var(--cond);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:10px;}
@@ -569,9 +571,9 @@ footer{background:#141618;border-top:1px solid rgba(255,255,255,.08);padding:72p
 <section class="course-hero" aria-label="Course overview">
 
   <div class="hero-photo">
-    <img src="ipp-project-contracts-hero.jpg"
-         alt="Electricity substation and transmission pylons at sunset"
-         loading="eager" width="1920" height="1440">
+    <img src="bess-training-course-hero.jpg"
+         alt="Rows of battery modules for energy storage"
+         loading="eager" width="1528" height="1591">
   </div>
   <div class="hero-overlay"></div>
 
