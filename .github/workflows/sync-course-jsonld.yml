@@ -22,6 +22,7 @@ on:
       - 'course-data.js'
       - 'data/lpa-course-data.json'
       - 'course-*.html'
+      - 'bess-training-course.html'
       - 'scripts/sync_course_jsonld.py'
       - 'scripts/export_course_data.js'
       - '.github/workflows/sync-course-jsonld.yml'
@@ -91,7 +92,7 @@ jobs:
           git diff --name-only | tee /tmp/changed.txt
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data/lpa-course-data.json sitemap.xml course-*.html
+          git add -A data/lpa-course-data.json sitemap.xml course-*.html bess-training-course.html
           git commit -m "Auto-sync course structured data with course-data.js (${{ steps.date.outputs.today }})"
           for attempt in 1 2 3; do
             git push origin HEAD:main && break

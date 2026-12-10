@@ -19,7 +19,8 @@ def resolve_repo_root():
 
 REPO_ROOT = resolve_repo_root()
 
-REDIRECT_STUB_PAGES = {"course-battery-economics-business-models.html"}
+REDIRECT_STUB_PAGES = {"course-battery-economics-business-models.html",
+                       "course-grid-scale-bess-technology-markets-project-finance.html"}
 CALENDAR_INJECTION_EXCEPTIONS = {"world-fiscal-systems-unconventional"}
 
 ALLOWED_COURSE_STATUS = {"active"}
@@ -237,7 +238,10 @@ def validate_course_session_data(r):
 def validate_course_pages(r, courses, sessions):
     cat = "Course Page Architecture"
     all_html = sorted(os.path.basename(p) for p in glob.glob(os.path.join(REPO_ROOT, "course-*.html")))
-    real_pages = sorted(set(all_html) - REDIRECT_STUB_PAGES)
+    # Course pages with short URLs have no course- prefix; include them by page_path.
+    listed = {(field(o, "page_path") or "").lstrip("/") for o in courses}
+    short_url = {p for p in listed if p and os.path.isfile(os.path.join(REPO_ROOT, p))}
+    real_pages = sorted((set(all_html) | short_url) - REDIRECT_STUB_PAGES)
 
     for stub in REDIRECT_STUB_PAGES:
         if stub in all_html:
@@ -480,8 +484,8 @@ def validate_ga4_taxonomy(r, courses, real_pages):
 
     name_m = re.search(r"var LPA_COURSE_NAME = \{(.*?)\n\};", config, re.S)
     cat_m = re.search(r"var LPA_COURSE_CATEGORY = \{(.*?)\n\};", config, re.S)
-    name_pairs = re.findall(r"'(/course-[a-z0-9-]+\.html)':\s*'((?:[^'\\]|\\.)*)'", name_m.group(1)) if name_m else []
-    cat_pairs = re.findall(r"'(/course-[a-z0-9-]+\.html)':\s*'([^']*)'", cat_m.group(1)) if cat_m else []
+    name_pairs = re.findall(r"'(/[a-z0-9-]+\.html)':\s*'((?:[^'\\]|\\.)*)'", name_m.group(1)) if name_m else []
+    cat_pairs = re.findall(r"'(/[a-z0-9-]+\.html)':\s*'([^']*)'", cat_m.group(1)) if cat_m else []
 
     def check_dupes(pairs, map_name):
         counts = {}

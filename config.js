@@ -100,7 +100,7 @@ var LPA_COURSE_CATEGORY = {
   '/course-energy-transition-fiscal-systems.html': 'energy_transition',
   '/course-financial-fiscal-aspects-oil-gas-projects-brazil.html': 'legal_fiscal_contracts',
   '/course-gas-lng-contracts-negotiations.html': 'gas_lng',
-  '/course-grid-scale-bess-technology-markets-project-finance.html': 'renewable_energy_power',
+  '/bess-training-course.html': 'renewable_energy_power',
   '/course-hydrogen-economics-business-models.html': 'renewable_energy_power',
   '/course-ifrs-accounting-jvs-upstream-oil-gas.html': 'accounting_finance',
   '/course-ifrs-fundamentals-upstream-oil-gas.html': 'accounting_finance',
@@ -147,7 +147,7 @@ var LPA_COURSE_NAME = {
   '/course-energy-transition-fiscal-systems.html': 'Energy Transition & Petroleum Fiscal Systems',
   '/course-financial-fiscal-aspects-oil-gas-projects-brazil.html': 'Financial & Fiscal Aspects of Oil & Gas Projects in Brazil',
   '/course-gas-lng-contracts-negotiations.html': 'Gas & LNG Contracts Negotiations Masterclass',
-  '/course-grid-scale-bess-technology-markets-project-finance.html': 'Grid-Scale BESS: Technology, Markets, and Project Finance',
+  '/bess-training-course.html': 'Grid-Scale BESS: Technology, Markets, and Project Finance',
   '/course-hydrogen-economics-business-models.html': 'Hydrogen Technology, Economics & Business Models',
   '/course-ifrs-accounting-jvs-upstream-oil-gas.html': 'IFRS Accounting for JVs in Upstream Oil & Gas',
   '/course-ifrs-fundamentals-upstream-oil-gas.html': 'IFRS Fundamentals for Upstream Oil & Gas',
@@ -186,12 +186,12 @@ function LPA_isCourseEvent(eventName, params) {
 
 function LPA_categoryFor(eventName, params) {
   if (!LPA_isCourseEvent(eventName, params)) { return null; }
-  return LPA_COURSE_CATEGORY[window.location.pathname] || null;
+  return LPA_COURSE_CATEGORY[LPA_pagePath(window.location.pathname)] || null;
 }
 
 function LPA_nameFor(eventName, params) {
   if (!LPA_isCourseEvent(eventName, params)) { return null; }
-  return LPA_COURSE_NAME[window.location.pathname] || null;
+  return LPA_COURSE_NAME[LPA_pagePath(window.location.pathname)] || null;
 }
 
 function LPA_track(eventName, params) {
@@ -215,6 +215,12 @@ function LPA_trackCTA(ctaType, extra) {
 // other 36 course pages (which do not load course-data.js) never call any
 // of the functions below, so this block changes no existing behaviour.
 
+// GitHub Pages serves /name.html at /name as well. page_path and the taxonomy
+// maps are keyed on the .html form, so add it back before any lookup.
+function LPA_pagePath(pathname) {
+  return /\/[^\/.]+$/.test(pathname) ? pathname + '.html' : pathname;
+}
+
 // Looks up the course record whose page_path matches the given pathname.
 // This is a LOOKUP, not a derivation: course_id is never generated from
 // pathname, it is only retrieved from the matching, pre-authored record in
@@ -222,6 +228,7 @@ function LPA_trackCTA(ctaType, extra) {
 // loaded or no record matches.
 function LPA_courseForPath(pathname) {
   if (typeof LPA_COURSES === 'undefined') { return null; }
+  pathname = LPA_pagePath(pathname);
   for (var i = 0; i < LPA_COURSES.length; i++) {
     if (LPA_COURSES[i].page_path === pathname) { return LPA_COURSES[i]; }
   }

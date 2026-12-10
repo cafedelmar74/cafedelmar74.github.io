@@ -264,7 +264,7 @@ var LPA_COURSES = [
     course_category:       'power_renewables',
     calendar_category:     'renewables',
     calendar_tag_override: 'Renewable Energy',
-    page_path:             '/course-grid-scale-bess-technology-markets-project-finance.html',
+    page_path:             '/bess-training-course.html',
     status:                'active'
   },
   {

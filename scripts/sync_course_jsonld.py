@@ -101,7 +101,8 @@ def problems(ld, src, today):
 def touch_sitemap(page_paths, today):
     xml = open(SITEMAP, encoding="utf-8").read()
     for path in page_paths:
-        loc = re.escape(SITE + path)
+        # A short-URL page is listed in the sitemap without ".html".
+        loc = re.escape(SITE + path[:-len(".html")]) + r"(?:\.html)?"
         xml, n = re.subn(r"(<loc>%s</loc>\s*<lastmod>)[^<]*(</lastmod>)" % loc, r"\g<1>%s\g<2>" % today, xml)
         if n != 1:
             raise SystemExit("sitemap.xml: expected one <lastmod> for %s, found %d" % (path, n))
