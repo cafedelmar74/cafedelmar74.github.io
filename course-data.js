@@ -433,8 +433,8 @@ var LPA_SESSIONS = [
   {
     course_session_id: 'ifrs-accounting-jvs-upstream-oil-gas-s2',
     course_id:          'ifrs-accounting-jvs-upstream-oil-gas',
-    course_start_date:  '2027-03-15',
-    course_end_date:    '2027-03-18',
+    course_start_date:  '2027-04-26',
+    course_end_date:    '2027-04-29',
     course_location:    'London',
     course_country:     'United Kingdom',
     delivery_format:    'in_person',
@@ -514,8 +514,8 @@ var LPA_SESSIONS = [
   {
     course_session_id: 'drilling-for-non-drilling-personnel-s5',
     course_id:          'drilling-for-non-drilling-personnel',
-    course_start_date:  '2027-11-08',
-    course_end_date:    '2027-11-10',
+    course_start_date:  '2027-10-25',
+    course_end_date:    '2027-10-27',
     course_location:    'Houston',
     course_country:     'United States',
     delivery_format:    'in_person',
@@ -699,8 +699,8 @@ var LPA_SESSIONS = [
     course_id:          'commercial-aspects-oil-refining',
     course_start_date:  '2027-11-15',
     course_end_date:    '2027-11-17',
-    course_location:    'Dubai',
-    course_country:     'United Arab Emirates',
+    course_location:    'Istanbul',
+    course_country:     'Turkey',
     delivery_format:    'in_person',
     session_status:     'scheduled'
   },
@@ -812,8 +812,8 @@ var LPA_SESSIONS = [
   {
     course_session_id: 'international-gas-markets-s4',
     course_id:          'international-gas-markets',
-    course_start_date:  '2027-02-01',
-    course_end_date:    '2027-02-05',
+    course_start_date:  '2027-03-22',
+    course_end_date:    '2027-03-26',
     course_location:    'Cairo',
     course_country:     'Egypt',
     delivery_format:    'in_person',
@@ -964,8 +964,8 @@ var LPA_SESSIONS = [
   {
     course_session_id: 'crude-oil-evaluation-economics-pricing-s8',
     course_id:          'crude-oil-evaluation-economics-pricing',
-    course_start_date:  '2027-11-08',
-    course_end_date:    '2027-11-12',
+    course_start_date:  '2027-10-18',
+    course_end_date:    '2027-10-22',
     course_location:    'Houston',
     course_country:     'United States',
     delivery_format:    'in_person',
@@ -1180,8 +1180,8 @@ var LPA_SESSIONS = [
     course_id:          'advanced-petroleum-economics-decision-analysis',
     course_start_date:  '2027-11-22',
     course_end_date:    '2027-11-26',
-    course_location:    'Abu Dhabi',
-    course_country:     'United Arab Emirates',
+    course_location:    'Istanbul',
+    course_country:     'Turkey',
     delivery_format:    'in_person',
     session_status:     'scheduled'
   },
@@ -1228,8 +1228,8 @@ var LPA_SESSIONS = [
   {
     course_session_id: 'petroleum-exploration-economics-decision-s5',
     course_id:          'petroleum-exploration-economics-decision',
-    course_start_date:  '2027-03-15',
-    course_end_date:    '2027-03-19',
+    course_start_date:  '2027-05-17',
+    course_end_date:    '2027-05-21',
     course_location:    'Windhoek',
     course_country:     'Namibia',
     delivery_format:    'in_person',
@@ -1298,8 +1298,8 @@ var LPA_SESSIONS = [
   {
     course_session_id: 'petroleum-project-economics-risk-s4',
     course_id:          'petroleum-project-economics-risk',
-    course_start_date:  '2027-01-11',
-    course_end_date:    '2027-01-15',
+    course_start_date:  '2027-09-06',
+    course_end_date:    '2027-09-10',
     course_location:    'London',
     course_country:     'United Kingdom',
     delivery_format:    'in_person',
@@ -1368,10 +1368,10 @@ var LPA_SESSIONS = [
   {
     course_session_id: 'mini-mba-oil-gas-energy-business-s5',
     course_id:          'mini-mba-oil-gas-energy-business',
-    course_start_date:  '2027-05-10',
-    course_end_date:    '2027-05-14',
-    course_location:    'Dubai',
-    course_country:     'United Arab Emirates',
+    course_start_date:  '2027-05-24',
+    course_end_date:    '2027-05-28',
+    course_location:    'Istanbul',
+    course_country:     'Turkey',
     delivery_format:    'in_person',
     session_status:     'scheduled'
   },
@@ -1388,8 +1388,8 @@ var LPA_SESSIONS = [
   {
     course_session_id: 'mini-mba-oil-gas-energy-business-s7',
     course_id:          'mini-mba-oil-gas-energy-business',
-    course_start_date:  '2027-11-08',
-    course_end_date:    '2027-11-12',
+    course_start_date:  '2027-11-01',
+    course_end_date:    '2027-11-05',
     course_location:    'Houston',
     course_country:     'United States',
     delivery_format:    'in_person',
@@ -1695,8 +1695,8 @@ var LPA_SESSIONS = [
     course_id:          'international-oil-supply-trading',
     course_start_date:  '2027-04-19',
     course_end_date:    '2027-04-21',
-    course_location:    'Dubai',
-    course_country:     'United Arab Emirates',
+    course_location:    'Istanbul',
+    course_country:     'Turkey',
     delivery_format:    'in_person',
     session_status:     'scheduled'
   },
@@ -1723,8 +1723,8 @@ var LPA_SESSIONS = [
   {
     course_session_id: 'international-oil-supply-trading-s7',
     course_id:          'international-oil-supply-trading',
-    course_start_date:  '2027-10-18',
-    course_end_date:    '2027-10-20',
+    course_start_date:  '2027-10-25',
+    course_end_date:    '2027-10-27',
     course_location:    'Singapore',
     course_country:     'Singapore',
     delivery_format:    'in_person',
@@ -2038,8 +2038,8 @@ var LPA_SESSIONS = [
   {
     course_session_id: 'corporate-power-purchase-agreements-s6',
     course_id:          'corporate-power-purchase-agreements',
-    course_start_date:  '2027-01-18',
-    course_end_date:    '2027-01-20',
+    course_start_date:  '2027-03-08',
+    course_end_date:    '2027-03-10',
     course_location:    'Aberdeen',
     course_country:     'United Kingdom',
     delivery_format:    'in_person',
@@ -2111,32 +2111,6 @@ var LPA_SESSIONS = [
     delivery_format:    'virtual',
     virtual_timezone:   'KST',
     session_status:     'scheduled'
-  },
-  {
-    course_session_id: 'hydrogen-economics-business-models-s6',
-    course_id:          'hydrogen-economics-business-models',
-    course_start_date:  '2027-02-01',
-    course_end_date:    '2027-02-03',
-    course_location:    'Edinburgh',
-    course_country:     'United Kingdom',
-    delivery_format:    'in_person',
-    session_status:     'scheduled',
-    session_programme:  'scotland_energy_transition',
-    session_fee_gbp:    2450,
-    session_duration_days: 3
-  },
-  {
-    course_session_id: 'hydrogen-economics-business-models-s7',
-    course_id:          'hydrogen-economics-business-models',
-    course_start_date:  '2027-03-01',
-    course_end_date:    '2027-03-03',
-    course_location:    'Aberdeen',
-    course_country:     'United Kingdom',
-    delivery_format:    'in_person',
-    session_status:     'scheduled',
-    session_programme:  'scotland_energy_transition',
-    session_fee_gbp:    2450,
-    session_duration_days: 3
   },
   {
     course_session_id: 'ipps-power-project-contracts-s1',
@@ -2311,16 +2285,6 @@ var LPA_SESSIONS = [
     session_status:     'scheduled'
   },
   {
-    course_session_id: 'mini-mba-renewable-energy-auctions-s2',
-    course_id:          'mini-mba-renewable-energy-auctions',
-    course_start_date:  '2027-01-24',
-    course_end_date:    '2027-01-28',
-    course_location:    'Riyadh',
-    course_country:     'Saudi Arabia',
-    delivery_format:    'in_person',
-    session_status:     'scheduled'
-  },
-  {
     course_session_id: 'mini-mba-renewable-energy-auctions-s3',
     course_id:          'mini-mba-renewable-energy-auctions',
     course_start_date:  '2027-05-24',
@@ -2401,16 +2365,6 @@ var LPA_SESSIONS = [
     course_end_date:    '2026-11-25',
     delivery_format:    'virtual',
     virtual_timezone:   'CET',
-    session_status:     'scheduled'
-  },
-  {
-    course_session_id: 'solar-power-finance-s2',
-    course_id:          'solar-power-finance',
-    course_start_date:  '2027-02-01',
-    course_end_date:    '2027-02-03',
-    course_location:    'Riyadh',
-    course_country:     'Saudi Arabia',
-    delivery_format:    'in_person',
     session_status:     'scheduled'
   },
   {
