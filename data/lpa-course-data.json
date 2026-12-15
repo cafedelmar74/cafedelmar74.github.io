@@ -811,8 +811,8 @@
     {
       "course_session_id": "international-gas-markets-s9",
       "course_id": "international-gas-markets",
-      "course_start_date": "2027-11-14",
-      "course_end_date": "2027-11-18",
+      "course_start_date": "2027-11-28",
+      "course_end_date": "2027-12-02",
       "course_location": "Doha",
       "course_country": "Qatar",
       "delivery_format": "in_person",
@@ -2045,8 +2045,8 @@
     {
       "course_session_id": "grid-scale-bess-technology-markets-project-finance-s9",
       "course_id": "grid-scale-bess-technology-markets-project-finance",
-      "course_start_date": "2027-03-15",
-      "course_end_date": "2027-03-16",
+      "course_start_date": "2027-02-23",
+      "course_end_date": "2027-02-24",
       "course_location": "Aberdeen",
       "course_country": "United Kingdom",
       "delivery_format": "in_person",
