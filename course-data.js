@@ -1490,8 +1490,8 @@ var LPA_SESSIONS = [
   {
     course_session_id: 'gas-lng-contracts-negotiations-s5',
     course_id:          'gas-lng-contracts-negotiations',
-    course_start_date:  '2027-04-12',
-    course_end_date:    '2027-04-14',
+    course_start_date:  '2027-05-04',
+    course_end_date:    '2027-05-06',
     course_location:    'London',
     course_country:     'United Kingdom',
     delivery_format:    'in_person',
@@ -1500,8 +1500,8 @@ var LPA_SESSIONS = [
   {
     course_session_id: 'gas-lng-contracts-negotiations-s6',
     course_id:          'gas-lng-contracts-negotiations',
-    course_start_date:  '2027-04-19',
-    course_end_date:    '2027-04-21',
+    course_start_date:  '2027-06-07',
+    course_end_date:    '2027-06-09',
     course_location:    'Singapore',
     course_country:     'Singapore',
     delivery_format:    'in_person',
