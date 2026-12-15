@@ -1643,10 +1643,10 @@ var LPA_SESSIONS = [
   {
     course_session_id: 'international-crude-oil-markets-s6',
     course_id:          'international-crude-oil-markets',
-    course_start_date:  '2027-09-27',
-    course_end_date:    '2027-10-01',
-    course_location:    'Dubai',
-    course_country:     'United Arab Emirates',
+    course_start_date:  '2027-08-23',
+    course_end_date:    '2027-08-27',
+    course_location:    'Istanbul',
+    course_country:     'Turkey',
     delivery_format:    'in_person',
     session_status:     'scheduled'
   },
