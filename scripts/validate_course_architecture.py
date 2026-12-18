@@ -393,15 +393,13 @@ def extract_injected_ids(content):
 
 def validate_calendars(r, courses, sessions):
     cat = "Calendar Integrity"
-    cal26 = read("calendar-2026.html")
     cal27 = read("calendar-2027.html")
 
     all_cids = {field(o, "course_id") for o in courses}
     page_by_cid = {field(o, "course_id"): field(o, "page_path") for o in courses}
-    inj26 = extract_injected_ids(cal26)
     inj27 = extract_injected_ids(cal27)
 
-    for fname, inj in (("calendar-2026.html", inj26), ("calendar-2027.html", inj27)):
+    for fname, inj in (("calendar-2027.html", inj27),):
         missing = all_cids - inj
         undoc = missing - CALENDAR_INJECTION_EXCEPTIONS
         doc = missing & CALENDAR_INJECTION_EXCEPTIONS
@@ -416,7 +414,7 @@ def validate_calendars(r, courses, sessions):
         r"\{month:'[a-z]+',cat:'[a-z]+',fmt:'[a-z]+',title:'[^']*',"
         r"dates:'[^']*',loc:'[^']*',url:'[^']*',tag:'[^']*'\}"
     )
-    for fname, c in (("calendar-2026.html", cal26), ("calendar-2027.html", cal27)):
+    for fname, c in (("calendar-2027.html", cal27),):
         rows = row_re.findall(c)
         seen = {}
         dupes = []
@@ -442,7 +440,7 @@ def validate_calendars(r, courses, sessions):
         day = int(start[8:10])
         mabbr = MONTH_ABBR[month_idx]
         fname = f"calendar-{year}.html"
-        if fname not in ("calendar-2026.html", "calendar-2027.html"):
+        if fname != "calendar-2027.html":
             continue
 
         page_path = page_by_cid.get(cid)
@@ -453,7 +451,7 @@ def validate_calendars(r, courses, sessions):
             continue
         page_file = page_path.lstrip("/")
 
-        c = cal26 if fname == "calendar-2026.html" else cal27
+        c = cal27
         pat = re.compile(
             r"\{month:'" + mabbr + r"',cat:'[a-z]+',fmt:'[a-z]+',title:'[^']*',"
             r"dates:'([^']*)',loc:'[^']*',url:'" + re.escape(page_file) + r"',tag:'[^']*'\}"
@@ -466,16 +464,6 @@ def validate_calendars(r, courses, sessions):
                 n_stale += 1
     if n_stale == 0 and n_nopagepath == 0:
         r.ok(cat, "no stale rows duplicating real sessions")
-
-    only26 = inj26 - inj27
-    only27 = inj27 - inj26
-    if only26 or only27:
-        if only26:
-            r.fail(cat, f"only in 2026: {sorted(only26)}")
-        if only27:
-            r.fail(cat, f"only in 2027: {sorted(only27)}")
-    else:
-        r.ok(cat, f"both files inject the same {len(inj26)} course_ids")
 
 
 def validate_ga4_taxonomy(r, courses, real_pages):

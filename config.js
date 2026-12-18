@@ -351,7 +351,7 @@ function LPA_formatSessionDateRange(startISO, endISO) {
 // booking filtering ONLY — LPA_SESSIONS / course-data.js are never mutated,
 // session records are never deleted, and the archived calendar builder
 // (LPA_legacyCalendarRowsForCourse) deliberately does NOT use this filter so
-// calendar-2026 / calendar-2027 keep the full historical schedule.
+// calendar-2027 keeps the full historical schedule.
 //
 // "Today" is never hard-coded: it is read from the clock at call time, as a
 // calendar date in Europe/London (the business's timezone) so every visitor

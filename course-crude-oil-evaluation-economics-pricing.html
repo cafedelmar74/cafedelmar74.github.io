@@ -843,7 +843,7 @@ footer{background:#141618;border-top:1px solid rgba(255,255,255,.08);padding:72p
           <span class="rc-arrow"><svg><use href="#ico-arrow"/></svg></span>
         </a>
         <a href="javascript:void(0)" onclick="openCalModal()" class="rc-item">
-          <span class="rc-title">2026 Training Calendar</span>
+          <span class="rc-title">2027 Training Calendar</span>
           <span class="rc-arrow"><svg><use href="#ico-arrow"/></svg></span>
         </a>
       </div>
@@ -1646,12 +1646,12 @@ async function submitBrochure(){
 })();
 </script>
 
-<!-- ── 2026 CALENDAR DOWNLOAD MODAL ── -->
+<!-- ── 2027 CALENDAR DOWNLOAD MODAL ── -->
 <div class="cal-modal-overlay" id="calDlOverlay" role="dialog" aria-modal="true" aria-labelledby="calDlTitle">
   <div class="cal-modal">
     <div class="cal-modal-head">
       <div>
-        <div class="cal-modal-title" id="calDlTitle">Download the <em>2026 Training Calendar</em></div>
+        <div class="cal-modal-title" id="calDlTitle">Download the <em>2027 Training Calendar</em></div>
         <div class="cal-modal-sub">70+ sessions worldwide — instant access</div>
       </div>
       <button class="cal-modal-close" onclick="closeCalModal()" aria-label="Close">&#x2715;</button>
@@ -1681,14 +1681,14 @@ async function submitBrochure(){
           <input type="tel" id="calPhone" name="phone" placeholder="+44 7700 000000">
         </div>
         <button class="cal-modal-submit" id="calDlSubmit" onclick="submitCalDownload()">
-          Access the 2026 Calendar →
+          Access the 2027 Calendar →
         </button>
         <div class="cal-modal-note">We will not share your details with third parties.</div>
       </div>
       <div id="calDlSuccess" style="display:none;text-align:center;padding:20px 0;">
         <div style="font-size:40px;margin-bottom:12px;">✓</div>
         <div style="font-family:'Fraunces',serif;font-size:20px;color:#111;margin-bottom:8px;">Redirecting you now…</div>
-        <div style="font-size:13px;color:#888;font-family:'Barlow',sans-serif;">Opening the 2026 Training Calendar</div>
+        <div style="font-size:13px;color:#888;font-family:'Barlow',sans-serif;">Opening the 2027 Training Calendar</div>
       </div>
     </div>
   </div>
@@ -1730,13 +1730,13 @@ document.addEventListener('DOMContentLoaded', function(){
     btn.disabled = true;
     btn.textContent = 'One moment…';
     // Details go to n8n by POST with a Cloudflare check (lpa-calendar-v2.js), never in the URL.
-    var lpaCalSent = window.LPA_calendarSend ? LPA_calendarSend({first_name:fn, last_name:ln, email:em, phone:ph, organisation:org, minDelay:1200}) : Promise.resolve({ok:false});
+    var lpaCalSent = window.LPA_calendarSend ? LPA_calendarSend({first_name:fn, last_name:ln, email:em, phone:ph, organisation:org, calendar:'2027', minDelay:1200}) : Promise.resolve({ok:false});
     // Show the success message now; move on once the details are sent
     document.getElementById('calDlForm').style.display = 'none';
     document.getElementById('calDlSuccess').style.display = 'block';
     sessionStorage.setItem('lpa_cal_unlocked','1');
     LPA_track('calendar_download', Object.assign({form_location:'course_page'}, LPA_CURRENT_COURSE?{course_id:LPA_CURRENT_COURSE.course_id,course_name:LPA_CURRENT_COURSE.course_name}:{course_name:'Crude Oil Evaluation, Economics & Pricing'}));
-    lpaCalSent.then(function(){ window.location.href = 'calendar-2026.html'; });
+    lpaCalSent.then(function(){ window.location.href = 'calendar-2027.html'; });
   };
 
 });
