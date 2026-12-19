@@ -25,7 +25,17 @@
   var CATEGORIES = ['Upstream oil & gas', 'Downstream & trading', 'LNG & gas', 'Renewables & energy transition', 'Finance, legal & contracts', 'Not sure yet'];
   var GREETING = 'Hello, I\u2019m the London Petro Academy course assistant (an AI). I can help you find the right course, and answer questions about content, dates and locations. Which type of course are you interested in?';
 
-  var st = { sid: '', msgs: [], profile: {}, shown: [], open: false, hours: null, cbDone: false };
+  var COURSE_CHIPS = ['What will I learn?', 'Who is it for?', 'Dates & locations', 'Is it right for my role?', 'Request a callback'];
+  // The course page sets LPA_CURRENT_COURSE after load, so read it when needed, not at start-up.
+  function courseCtx() {
+    var c = window.LPA_CURRENT_COURSE;
+    if (!c || !c.course_id) return null;
+    var name = String(c.course_name || (document.title || '').split(' | ')[0] || '').replace(/\s+/g, ' ').trim();
+    return name ? { id: c.course_id, name: name } : null;
+  }
+  function courseGreeting(cc) { return 'Hello, I\u2019m the London Petro Academy course assistant (an AI). I can see you\u2019re looking at **' + cc.name + '**. Do you have any questions about this course?'; }
+
+  var st = { sid: '', msgs: [], profile: {}, shown: [], open: false, hours: null, cbDone: false, course: '' };
   try { var saved = JSON.parse(sessionStorage.getItem(STORE) || 'null'); if (saved && saved.msgs) { st = Object.assign(st, saved); } } catch (e) { /* ignore */ }
   function save() { try { sessionStorage.setItem(STORE, JSON.stringify(st)); } catch (e) { /* ignore */ } }
   function track(n, p) { try { if (window.LPA_track) window.LPA_track(n, p || {}); } catch (e) { /* analytics must never block */ } }
@@ -68,7 +78,10 @@
     '.lpa-cb button.go{width:100%;background:#c96a1e;color:#fff;border:0;border-radius:6px;padding:11px;font:600 14.5px Barlow,Arial,sans-serif;cursor:pointer}.lpa-cb button.go:disabled{opacity:.5}',
     '.lpa-err{color:#b3261e;font-size:12.5px;margin-top:8px}',
     '#lpa-ts{display:flex;justify-content:center;padding:4px 0}',
-    '@media(max-width:520px){#lpa-chat{right:0;bottom:0;width:100vw;max-width:100vw;height:100%;max-height:100%;border-radius:0}#lpa-chat-btn{right:14px;bottom:14px}}'
+    '#lpa-nudge{position:fixed;right:20px;bottom:80px;z-index:9989;max-width:250px;background:#fff;color:#1a1814;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.25);padding:12px 32px 12px 14px;font:500 14px/1.35 Barlow,Arial,sans-serif;cursor:pointer;animation:lpan .35s ease}',
+    '#lpa-nudge button{position:absolute;top:2px;right:4px;background:none;border:0;font-size:20px;line-height:1;color:#6b6560;cursor:pointer;padding:4px 6px}',
+    '@keyframes lpan{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){#lpa-nudge{animation:none}}',
+    '@media(max-width:520px){#lpa-nudge{right:14px;bottom:74px}#lpa-chat{right:0;bottom:0;width:100vw;max-width:100vw;height:100%;max-height:100%;border-radius:0}#lpa-chat-btn{right:14px;bottom:14px}}'
   ].join('');
   var style = document.createElement('style'); style.textContent = css; document.head.appendChild(style);
 
@@ -215,7 +228,8 @@
       var btn = $('lpa-cb-go'); btn.disabled = true; btn.textContent = 'Sending\u2026';
       ensureSession().then(function () {
         return post({ action: 'callback', session_id: st.sid, name: name, phone: phone, channel: $('lpa-cb-ch').value, email: $('lpa-cb-email').value.trim(), consent: true,
-          profile: st.profile, shown_ids: st.shown, messages: st.msgs.slice(-6), page_url: location.href.split('#')[0] });
+          profile: st.profile, shown_ids: st.shown, messages: st.msgs.slice(-6), page_url: location.href.split('#')[0],
+          page_course_name: (courseCtx() || {}).name || '' });
       }).then(function (r) {
         if (!r.ok) { btn.disabled = false; btn.textContent = 'Call me back'; err.textContent = r.message || 'Something went wrong. Please try again.'; return; }
         st.cbDone = true; d.remove(); add('bot', r.message); st.msgs.push({ role: 'assistant', content: r.message }); save();
@@ -227,16 +241,38 @@
   // ---- open / close ---------------------------------------------------------
   function open() {
     st.open = true; box.classList.add('open'); $('lpa-chat-btn').style.display = 'none'; save();
+    var cc = courseCtx(); hideNudge();
     if (!msgsEl.children.length) {
-      if (st.msgs.length) { st.msgs.forEach(function (m) { add(m.role, m.content); }); }
+      if (st.msgs.length) {
+        st.msgs.forEach(function (m) { add(m.role, m.content); });
+        if (cc && st.course !== cc.id) { add('bot', 'I can see you\u2019re now viewing **' + cc.name + '**. Do you have any questions about this course?'); chips(COURSE_CHIPS); st.course = cc.id; }
+      } else if (cc) { add('bot', courseGreeting(cc)); chips(COURSE_CHIPS); st.course = cc.id; }
       else { add('bot', GREETING); chips(CATEGORIES); }
+      save();
     }
-    track('chatbot_open'); setTimeout(function () { input.focus(); scroll(); }, 50);
+    track('chatbot_open', cc ? { course_id: cc.id } : {}); setTimeout(function () { input.focus(); scroll(); }, 50);
+  }
+
+  // One small prompt on course pages, 20 seconds after load, once per visit. It never opens the chat by itself.
+  var nudgeEl = null;
+  function hideNudge() { if (nudgeEl) { nudgeEl.remove(); nudgeEl = null; } }
+  function startNudge() {
+    try { if (sessionStorage.getItem('lpa_nudge')) return; } catch (e) { /* ignore */ }
+    setTimeout(function () {
+      var cc = courseCtx(); if (!cc || st.open || nudgeEl) return;
+      try { sessionStorage.setItem('lpa_nudge', '1'); } catch (e) { /* ignore */ }
+      nudgeEl = document.createElement('div'); nudgeEl.id = 'lpa-nudge';
+      nudgeEl.innerHTML = '<span>Questions about this course? Ask our assistant.</span><button type="button" aria-label="Dismiss">&times;</button>';
+      nudgeEl.onclick = function () { open(); };
+      nudgeEl.querySelector('button').onclick = function (e) { e.stopPropagation(); hideNudge(); };
+      document.body.appendChild(nudgeEl);
+      track('chatbot_nudge_shown', { course_id: cc.id });
+    }, 20000);
   }
   function close() { st.open = false; box.classList.remove('open'); $('lpa-chat-btn').style.display = ''; save(); }
   $('lpa-chat-btn').onclick = open; $('lpa-close').onclick = close;
   $('lpa-form').onsubmit = function (e) { e.preventDefault(); var v = input.value; input.value = ''; send(v); };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && st.open) close(); });
   window.LPA_openChat = open;
-  if (st.open) open();
+  if (st.open) open(); else startNudge();
 })();
