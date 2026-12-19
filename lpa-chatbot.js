@@ -43,6 +43,10 @@
   var css = [
     '#lpa-chat-btn{position:fixed;right:20px;bottom:20px;z-index:9990;display:flex;align-items:center;gap:10px;background:#c96a1e;color:#fff;border:0;border-radius:32px;padding:14px 20px 14px 16px;font:600 15px/1 Barlow,Arial,sans-serif;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.25);transition:transform .15s}',
     '#lpa-chat-btn:hover{transform:translateY(-2px)}#lpa-chat-btn svg{width:22px;height:22px}',
+    // Gentle pulsing glow until the visitor has opened the chat once. Off for people who prefer reduced motion.
+    '#lpa-chat-btn.glow{animation:lpag 2s ease-in-out infinite}',
+    '@keyframes lpag{0%,100%{box-shadow:0 6px 24px rgba(0,0,0,.25),0 0 0 0 rgba(201,106,30,.65)}50%{box-shadow:0 6px 24px rgba(0,0,0,.25),0 0 22px 8px rgba(232,140,60,.75)}}',
+    '@media(prefers-reduced-motion:reduce){#lpa-chat-btn.glow{animation:none;box-shadow:0 0 14px 4px rgba(232,140,60,.6)}}',
     '#lpa-chat{position:fixed;right:20px;bottom:20px;z-index:9991;width:390px;max-width:calc(100vw - 24px);height:600px;max-height:calc(100vh - 40px);background:#fff;border-radius:14px;box-shadow:0 12px 48px rgba(0,0,0,.28);display:none;flex-direction:column;overflow:hidden;font-family:Barlow,Arial,sans-serif;color:#1a1814}',
     '#lpa-chat.open{display:flex}',
     '#lpa-chat header{background:#1a1814;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}',
@@ -247,7 +251,8 @@
 
   // ---- open / close ---------------------------------------------------------
   function open() {
-    st.open = true; box.classList.add('open'); $('lpa-chat-btn').style.display = 'none'; save();
+    st.open = true; box.classList.add('open'); $('lpa-chat-btn').style.display = 'none'; $('lpa-chat-btn').classList.remove('glow');
+    try { sessionStorage.setItem('lpa_seen', '1'); } catch (e) { /* ignore */ } save();
     var cc = courseCtx(); hideNudge();
     if (!msgsEl.children.length) {
       if (st.msgs.length) {
@@ -274,13 +279,14 @@
       nudgeEl.querySelector('button').onclick = function (e) { e.stopPropagation(); hideNudge(); };
       document.body.appendChild(nudgeEl);
       track('chatbot_nudge_shown', { course_id: cc.id });
-    }, 20000);
+    }, 5000);
   }
   function close() { st.open = false; box.classList.remove('open'); $('lpa-chat-btn').style.display = ''; save(); }
   $('lpa-chat-btn').onclick = open; $('lpa-close').onclick = close;
   $('lpa-form').onsubmit = function (e) { e.preventDefault(); var v = input.value; input.value = ''; send(v); };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && st.open) close(); });
   window.LPA_openChat = open;
+  try { if (!sessionStorage.getItem('lpa_seen')) $('lpa-chat-btn').classList.add('glow'); } catch (e) { $('lpa-chat-btn').classList.add('glow'); }
   // A chat left open on the previous page re-opens here. Wait until the page has set LPA_CURRENT_COURSE.
   if (st.open) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(open, 0); });
