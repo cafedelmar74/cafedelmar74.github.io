@@ -5,7 +5,7 @@ set -euo pipefail
 OUT="${1:?usage: extract_brochure_text.sh <outdir>}"
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 mkdir -p "$OUT"
-TMP="$(mktemp -d)"
+TMP="$(mktemp -d "${TMPDIR:-/tmp}/pdf2txt.XXXXXX")"
 cat > "$TMP/pdf2txt.swift" <<'EOF'
 import Foundation
 import PDFKit

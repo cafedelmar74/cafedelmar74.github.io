@@ -1,0 +1,140 @@
+name: Rebuild Chatbot Knowledge
+
+# Keeps chatbot-knowledge.json (the only data the website chatbot answers from) in step with the site.
+#  - on every push to main that changes a course page, course data, a brochure PDF or the builder
+#  - daily, after "Sync Course Structured Data", whose own commits do not start other workflows
+#  - on demand (Actions tab > Rebuild Chatbot Knowledge > Run workflow; tick "dry run" to look without committing)
+#
+# What it does: re-extracts text only for brochure PDFs that changed (data/brochure-text keeps the rest),
+# rebuilds the knowledge file, and commits it only if it really changed. The builder drops any line with a
+# price or VAT, and FAILS the run if any such wording still reaches the output, so fees cannot leak.
+# The chatbot picks up the new file from the live site within about 30 minutes.
+# Failures fail the run and GitHub emails the owner. No personal access token is used.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'course-*.html'
+      - 'bess-training-course.html'
+      - 'inhouse.html'
+      - 'course-data.js'
+      - 'data/lpa-course-data.json'
+      - 'brochures/**'
+      - 'scripts/build_chatbot_knowledge.js'
+      - 'scripts/refresh_brochure_text.js'
+      - 'scripts/export_course_data.js'
+      - '.github/workflows/rebuild-chatbot-knowledge.yml'
+  schedule:
+    - cron: '47 4 * * *'   # 04:47 UTC daily, 30 minutes after the structured-data sync
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: build and report, but do not commit'
+        type: boolean
+        required: false
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: rebuild-chatbot-knowledge
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write   # commit the rebuilt knowledge file to main
+      pages: write      # request a Pages build and read its status
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      SITE: https://www.londonpetroacademy.co.uk
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install PDF text extractor
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          fi
+          pdftotext -v 2>&1 | head -1
+
+      - name: Regenerate course data from course-data.js
+        run: node scripts/export_course_data.js
+
+      - name: Re-extract text for new or changed brochures
+        run: node scripts/refresh_brochure_text.js
+
+      - name: Rebuild chatbot-knowledge.json (price and VAT wording is stripped, and fails the run if any remains)
+        id: build
+        run: |
+          cp chatbot-knowledge.json /tmp/knowledge-before.json
+          if node scripts/build_chatbot_knowledge.js --brochure-text data/brochure-text --check; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          node scripts/build_chatbot_knowledge.js --brochure-text data/brochure-text
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Sanity check the new file against the old one
+        if: steps.build.outputs.changed == 'true'
+        run: |
+          node -e '
+            const o = JSON.parse(require("fs").readFileSync("/tmp/knowledge-before.json", "utf8"));
+            const n = JSON.parse(require("fs").readFileSync("chatbot-knowledge.json", "utf8"));
+            const sessions = (k) => k.courses.reduce((a, c) => a + c.sessions.length, 0);
+            const bro = (k) => k.courses.filter((c) => c.brochure.length > 500).length;
+            console.log(`courses ${o.courses.length} -> ${n.courses.length}; sessions ${sessions(o)} -> ${sessions(n)}; courses with brochure text ${bro(o)} -> ${bro(n)}`);
+            const bad = [];
+            if (n.courses.length < o.courses.length - 2) bad.push("more than 2 courses disappeared");
+            if (sessions(n) < sessions(o) * 0.5) bad.push("sessions more than halved");
+            if (bro(n) < bro(o) - 2) bad.push("brochure text lost for more than 2 courses");
+            if (bad.length) { console.error("::error::Refusing to publish: " + bad.join("; ")); process.exit(1); }
+          '
+
+      - name: Commit and push
+        id: commit
+        if: inputs.dry_run != true
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # data/lpa-course-data.json is committed by the structured-data sync, not here.
+          git checkout -- data/lpa-course-data.json
+          git add chatbot-knowledge.json data/brochure-text
+          if git diff --cached --quiet; then echo "Nothing to commit."; echo "pushed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git diff --cached --stat | tail -5
+          git commit -m "Auto-rebuild chatbot knowledge from course pages and brochures"
+          for attempt in 1 2 3; do
+            git push origin HEAD:main && break
+            [ "$attempt" = 3 ] && { echo "::error::Push to main failed three times."; exit 1; }
+            git pull --rebase origin main
+          done
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Ask GitHub Pages to build the new commit
+        if: steps.commit.outputs.pushed == 'true'
+        run: gh api -X POST "repos/$REPO/pages/builds" --jq '"Pages build requested, status " + .status'
+
+      - name: Wait for the new file to be live
+        if: steps.commit.outputs.pushed == 'true'
+        run: |
+          want=$(sha256sum < chatbot-knowledge.json | cut -c1-64)
+          for i in $(seq 1 40); do
+            got=$(curl -sfL "$SITE/chatbot-knowledge.json?v=${{ steps.commit.outputs.sha }}-$i" | sha256sum | cut -c1-64) || true
+            [ "$got" = "$want" ] && { echo "live: $SITE/chatbot-knowledge.json"; exit 0; }
+            sleep 15
+          done
+          echo "::error::$SITE/chatbot-knowledge.json does not match the repository after 10 minutes."; exit 1
+
+      - name: Dry run summary
+        if: inputs.dry_run == true
+        run: git status --short chatbot-knowledge.json data/brochure-text; echo "Dry run - nothing was committed."
