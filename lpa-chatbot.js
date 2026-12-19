@@ -115,8 +115,15 @@
   function chips(list) {
     clearChips(); if (!list || !list.length) return;
     var w = document.createElement('div'); w.className = 'lpa-chips';
-    list.forEach(function (t) { var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = function () { send(t); }; w.appendChild(b); });
+    list.forEach(function (t) { var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = function () { if (/^other\b/i.test(t)) askOther(); else send(t); }; w.appendChild(b); });
     msgsEl.appendChild(w); scroll();
+  }
+  // "Other" does not send anything: it points the visitor at the typing box so they can answer in their own words.
+  function askOther() {
+    clearChips();
+    var last = ''; for (var i = st.msgs.length - 1; i >= 0; i--) { if (st.msgs[i].role === 'assistant') { last = st.msgs[i].content; break; } }
+    input.placeholder = /job title|your role|department/i.test(last) ? 'Type your job title and department\u2026' : 'Type your answer\u2026';
+    input.focus();
   }
   function cards(list) {
     (list || []).forEach(function (c) {
@@ -185,7 +192,7 @@
   var working = false;
   function send(text, retried) {
     text = String(text || '').trim(); if (!text || working) return;
-    working = true; clearChips();
+    working = true; clearChips(); input.placeholder = 'Type your question\u2026';
     if (!retried) { st.msgs.push({ role: 'user', content: text }); add('user', text); save(); track('chatbot_message', { message_count: st.msgs.length }); }
     busy(true); typing(true);
     ensureSession().then(function () {
@@ -274,5 +281,9 @@
   $('lpa-form').onsubmit = function (e) { e.preventDefault(); var v = input.value; input.value = ''; send(v); };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && st.open) close(); });
   window.LPA_openChat = open;
-  if (st.open) open(); else startNudge();
+  // A chat left open on the previous page re-opens here. Wait until the page has set LPA_CURRENT_COURSE.
+  if (st.open) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(open, 0); });
+    else setTimeout(open, 0);
+  } else startNudge();
 })();
