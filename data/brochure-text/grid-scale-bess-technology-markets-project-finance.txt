@@ -1,90 +1,242 @@
-Grid-Scale BESS:
-Technology, Markets, and Project Finance
-www.londonpetroacademy.co.uk
-Grid-Scale BESS:
-Technology, Markets, and Project Finance
-This two-day course provides a comprehensive and practice-oriented introduction to grid-scale
-Battery Energy Storage Systems (BESS) with a clear focus on front-of-the-meter applications. It
-begins by situating BESS within the wider electricity value chain, unpacking how grid structures,
-wholesale markets, and EV-driven demand growth are reshaping the role of storage in modern
-power systems. Participants are guided through the global market landscape for stationary
-storage, including the main regional trends, deployment drivers, and regulatory signals that
-underpin project pipelines. Building on this context, the course explores energy storage
-technologies with an emphasis on lithium-ion, and in particular LFP chemistries, highlighting
-performance characteristics, safety considerations, commercial maturity, and future technology
-trajectories. The first day also addresses cost-curve dynamics, long-term CAPEX/OPEX
-structures, and the realities of global supply chains, including procurement strategies, vendor
-qualification, and exposure to raw material price volatility and geopolitical risk. The second day
-then transitions to the commercial and financial dimensions, covering grid storage monetisation
-(energy arbitrage, ancillary services, capacity markets), value stacking strategies, emerging
-models such as Battery-as-a-Service principles, and the fundamentals of project evaluation,
-asset performance, PPAs, and circular economy pathways for second-life and recycling. By
-linking market context, technology, and finance, the course offers an integrated view of how
-BESS projects are conceived, financed, and operated in practice.
-R i o d e J a n e i r o
-L o n d o n
-S i n g a p o r e
-COURSE OBJECTIVES
-This course is tailored for a mixed audience of technical and financial professionals who are either entering the BESS space or
-seeking to deepen their understanding of grid-scale storage projects. It is highly relevant for power system and electrical
-engineers, project engineers, and technical advisors involved in grid connection studies, system design, and performance
-evaluation of battery assets. It also targets project developers, asset managers, and commercial managers responsible for
-shaping storage business cases, crafting offtake structures, and overseeing operational performance. On the finance side, the
-course serves investment analysts, project finance practitioners, corporate finance teams, and infrastructure investors who
-need to interpret technical assumptions, stress-test project models, and understand how operating profiles, degradation,
-warranties, and regulatory frameworks influence risk and returns. In addition, policymakers, regulators, and utility planners will
-benefit from a structured view of how BESS assets interact with markets, policy incentives, and ESG expectations. While the
-course assumes a basic familiarity with power or infrastructure projects, it does not require deep prior expertise in batteries,
-making it suitable for cross-functional teams who want to build a shared language around BESS.
-The objectives of the course are to equip participants with both the technical literacy and financial toolkit needed to critically
-evaluate grid-scale BESS opportunities and risks. By the end of the programme, participants will be able to interpret the global
-BESS market landscape and identify the main front-of-the-meter use cases, revenue mechanisms, and regulatory enablers
-that drive project viability. They will be able to compare key storage technologies and lithium-ion chemistries, explain how
-parameters such as round-trip efficiency, depth of discharge, cycling profiles, and degradation trajectories feed into project
-sizing, warranty structures, and lifetime performance expectations. On the financial side, participants will gain confidence in
-reading and challenging project evaluations built around CAPEX, OPEX, NPV, and IRR, understanding how different operating
-strategies, contract structures, and financing options influence cash flows and bankability. They will also learn to recognise the
-importance of supply chain robustness, raw material exposure, and vendor selection in risk assessments, and to position
-projects within ESG-aligned policy and reporting frameworks. Finally, participants will come away with a clear conceptual
-understanding of second-life applications, recycling technologies, and circular economy models for batteries, enabling more
-informed decisions across the full life cycle of BESS assets.
-Day 1
-Understanding The Grid & Global Market Landscape
-Stationary Front-of-the-Meter (FTM) battery market landscape
-High-level overview of EV sector dynamics and market growth drivers
-Electricity Market Structures Overview
-Energy Storage & Battery Technology Trajectories
-Overview and comparison of electrochemical and alternative storage technologies
-Commercial maturity and technology roadmaps
-Deep dive into Lithium-Ion battery variants with an emphasis on LFP chemistry
-Cost-curve forecasting: Long-term CAPEX/OPEX structures
-Supply Chain Structures & Procurement Risk
-Global sourcing and logistics strategy
-High-level summary of raw material economics
-Strategic risk assessment: Geopolitical disruptions and supply constraints
-Vendor qualification and procurement planning
-Day 2
-Value & Storage Monetization Business Models
-Grid storage monetization: Energy arbitrage, frequency regulation, and capacity markets
-Value stacking and revenue streams for front-of-the-meter applications
-Conceptual overview of emerging models (e.g., Battery-as-a-Service / BaaS principles) (Note: Discussion focuses
-industry principles; real corporate business models are excluded)
-Finance, Investment & Project Evaluation
-Operational parameters impacting project finance (DoD, efficiency, lifetime)
-Project investment evaluation frameworks: CAPEX, OPEX, NPV, and IRR
-Standard corporate and project finance structures for battery deployment
-Performance, Asset Operations & Circular Economy
-Performance guarantees, warranties, and degradation limits
-Overview of Power Purchase Agreement (PPA) structures
-Core principles of asset management: Fundamentals of cost-efficiency and performance metrics (Note: Concrete asset
-management strategies are excluded)
-Circular economy: Second-life battery applications and commercial viability
-Focus on Li-Ion battery recycling technologies and material recovery pathways
-Risk, regulation, and general guidelines for ESG-aligned policy frameworks
-Contact us
+T WO - DAY BAT T E RY E NE R GY STO R AG E ( B E S S ) T R A I N I N G C O U R S E
+
+Grid-Scale BESS
+Technology, Markets & Project Finance
+
+www.londonpetroacademy.co.uk/bess-training-course
+
+ABOUT THIS COURSE
+
+Course Overview
+This two-day Battery Energy Storage Systems (BESS) training course takes participants from the
+markets and business cases for storage to the technical and project-development decisions that
+determine how a project performs. The commercial day comes first, so that you understand the value
+drivers before looking at the technical choices that affect them.
+Day one covers how BESS markets develop worldwide, the grid services and routes to market open to
+batteries, off-grid and behind-the-meter applications, and project financing and bankability,
+supported by case studies on revenue stacking, day-ahead arbitrage and a data centre.
+Day two covers battery technology and system architecture, sizing, configuration and performance,
+grid connection and electrical integration, safety, reliability and maintenance, and project
+development, procurement and contracting. It closes with a practical assessment of a real-world
+BESS project.
+
+DELIVERY
+
+Classroom · Live virtual · In-house worldwide
+Current dates, locations and fees are on the course web page.
+
+LEARNING OUTCOMES
+
+What You Will Learn
+01
+02
+03
+
+Explain what drives the development of BESS markets worldwide and
+compare the main applications for storage
+
+WHO SHOULD ATTEND
+
+This course is aimed at professionals across energy, engineering, project
+development, investment and commercial functions.
+
+Energy Sector Professionals
+Seeing how storage fits markets, grids and portfolios
+
+Engineers & Technical Specialists
+
+Describe how the grid is balanced and the routes to market open to
+batteries, from balancing and wholesale to capacity markets
+
+Technology, sizing, grid connection and safety decisions
+
+Project Developers
+Feasibility, procurement, construction and commissioning risks
+
+Build revenue-stacking and arbitrage strategies, and assess off-grid and
+behind-the-meter projects, sizing and PPA structures
+
+04
+
+Judge what makes a project bankable: cash-flow waterfall, funding
+structures, DSCR, NPV, returns and guarantees
+
+05
+
+Explain BESS technologies, system architecture and sizing, including
+MW/MWh, duration, efficiency, degradation and augmentation
+
+06
+
+Approach grid connection, safety, warranties, procurement and
+contracting, and link technical risks to commercial risk allocation
+
+Investment & Finance Professionals
+Business cases, bankability and return analysis
+
+Commercial & Business Development Teams
+Routes to market, offtake structures and revenue stacking
+
+COURSE AGENDA
+
+SECTION 1
+
+Development of BESS markets worldwide and an overview of BESS
+applications
+What shapes market development, with examples from different
+countries: penetration of variable renewables, auctions for longterm BESS agreements, grid congestion and interconnection to
+other countries
+
+SECTION 2
+
+HOW THE GRID WORKS
+
+Balancing the grid: the merit order curve and the five stages of
+balancing, from imbalance netting to curtailment
+Roles and responsibilities: single buyer model versus disaggregated
+markets, and implementation in the UK
+R O U T E S TO M A R K E T F O R B AT T E R I E S
+
+Negative price risk, price spreads in intra-day and day-ahead
+markets, and curtailment of wind and solar
+
+Primary and secondary control, balancing market, wholesale
+market (day-ahead, intraday) and capacity market
+
+Regulation, market size, and residential versus C&I
+
+Case study 1: Revenue stacking. Build a 24-hour trading strategy
+combining frequency containment, frequency response and dayahead and intraday arbitrage
+
+Markets for hybrid renewable energy and BESS systems
+Routes to market: overview
+
+Case study 2: Arbitrage over 365 days in the day-ahead market, and
+the impact of capacity market participation
+
+COURSE AGENDA
+
+SECTION 3
+
+SECTION 4
+
+Load-profile-sensitive applications: meeting an offtaker's
+consumption profile and managing shape risk
+
+What makes a project good for financing, and the project finance
+model: the cash-flow waterfall
+
+Battery applications: load shifting to reduce demand or energy
+charges, fuel savings and autonomy
+
+Basic funding structures: all-equity, on-balance-sheet and nonrecourse
+
+Techno-economic optimisation: the best combination of PV,
+battery and wind sizes, and how it is determined
+
+Investment and lending decisions: what makes a project bankable,
+including debt service cover ratio, residual value, net present value
+and rate of return
+
+Routes to market: direct and corporate PPAs, energy-based versus
+capacity-based tariffs, and the hybrid PPA
+
+Guarantees: the buyer's expectations, typical seller's guarantees,
+and the challenge of guarantees in profile-sensitive applications
+
+Case study 3: Data centre. Optimal system sizes
+Case study 3A: Data centre continued, with a business park profile.
+Choose project size and the mix of capacity-based and energy-based
+tariff in a PPA if consumption falls or its pattern changes
+
+COURSE AGENDA
+
+Day 2: BESS Technical – Technology & Project Development
+A practical, industry-focused training day covering the technical, engineering and project development aspects of utility-scale Battery Energy
+Storage Systems (BESS).
+
+TOPIC 1
+
+TOPIC 2
+
+TOPIC 3
+
+BESS Technology & System
+Architecture
+
+System Sizing, Configuration &
+Performance
+
+Grid Connection & Electrical
+Integration
+
+Battery technologies
+
+MW and MWh, and storage duration
+
+Grid requirements
+
+System architecture
+
+Efficiency and degradation
+
+Electrical integration
+
+Key components
+
+Augmentation
+
+Equipment interfaces
+Overview of grid code compliance and technical
+requirements for grid services
+DNO and NESO registration considerations and their
+implications for BESS projects
+
+TOPIC 4
+
+TOPIC 5
+
+TOPIC 6
+
+Safety, Reliability & Maintenance
+
+Project Development, Procurement &
+Contracting
+
+Practical Exercise: Real-World BESS
+Project Assessment
+
+Warranties and operational reliability
+Fire safety
+
+Feasibility and procurement
+
+Assessment of a real-world BESS project
+
+Maintenance
+
+Technical specifications and bid evaluation
+
+Technical risk identification
+
+Contractual considerations: performance guarantees,
+warranties and long-term service agreements (LTSAs)
+
+Evaluation of technical risks and their implications for
+commercial risk allocation and financial sensitivity analysis
+
+Construction and commissioning
+Technical risks
+
+Contact us
 +44 (0) 1582 51-62-47
+
 info@londonpetroacademy.co.uk
+
 www.londonpetroacademy.co.uk
+
 3rd Floor, 207 Regent Street, W1B3HH, London, United Kingdom
 Registered in England & Wales No. 09875694
 Company VAT Number : 267 3190 90
+
+
