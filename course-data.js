@@ -2078,8 +2078,8 @@ var LPA_SESSIONS = [
   {
     course_session_id: 'grid-scale-bess-technology-markets-project-finance-s8',
     course_id:          'grid-scale-bess-technology-markets-project-finance',
-    course_start_date:  '2027-02-08',
-    course_end_date:    '2027-02-09',
+    course_start_date:  '2027-02-09',
+    course_end_date:    '2027-02-10',
     course_location:    'Edinburgh',
     course_country:     'United Kingdom',
     delivery_format:    'in_person',
@@ -2091,8 +2091,8 @@ var LPA_SESSIONS = [
   {
     course_session_id: 'grid-scale-bess-technology-markets-project-finance-s9',
     course_id:          'grid-scale-bess-technology-markets-project-finance',
-    course_start_date:  '2027-02-23',
-    course_end_date:    '2027-02-24',
+    course_start_date:  '2027-03-17',
+    course_end_date:    '2027-03-18',
     course_location:    'Aberdeen',
     course_country:     'United Kingdom',
     delivery_format:    'in_person',
