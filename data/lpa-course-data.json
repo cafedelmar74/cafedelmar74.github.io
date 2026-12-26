@@ -2160,8 +2160,8 @@
       "course_id": "ipps-power-project-finance",
       "course_start_date": "2027-10-18",
       "course_end_date": "2027-10-20",
-      "course_location": "Dubai",
-      "course_country": "United Arab Emirates",
+      "course_location": "Istanbul",
+      "course_country": "Turkey",
       "delivery_format": "in_person",
       "session_status": "scheduled"
     },
@@ -2200,10 +2200,10 @@
     {
       "course_session_id": "ipps-power-purchase-agreements-s4",
       "course_id": "ipps-power-purchase-agreements",
-      "course_start_date": "2027-06-14",
-      "course_end_date": "2027-06-17",
-      "course_location": "Manila",
-      "course_country": "Philippines",
+      "course_start_date": "2027-06-21",
+      "course_end_date": "2027-06-24",
+      "course_location": "Kuala Lumpur",
+      "course_country": "Malaysia",
       "delivery_format": "in_person",
       "session_status": "scheduled"
     },
