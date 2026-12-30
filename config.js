@@ -68,6 +68,75 @@ const LPA = {
 // Freeze so nothing overwrites it accidentally
 Object.freeze(LPA);
 
+// ── Marketing source memory ──────────────────────────────────────────
+// Remembers how a visitor arrived, so a form sent from a later page is still
+// credited to the right source. Two records are kept: the FIRST source and the
+// LATEST one. No name, email or other personal detail is stored.
+// LPA_SOURCE_DAYS: how long to remember. 0 = only until the tab is closed.
+var LPA_SOURCE_DAYS = 0;
+var LPA_SOURCE_KEY = 'lpa_source_v1';
+
+function LPA_sourceStore() {
+  try { return LPA_SOURCE_DAYS > 0 ? window.localStorage : window.sessionStorage; } catch (e) { return null; }
+}
+function LPA_sourceClean(v) {
+  return String(v || '').toLowerCase().replace(/[^a-z0-9._-]+/g, '-').slice(0, 80);
+}
+// How this page view arrived, or null for a direct visit or an internal click.
+function LPA_sourceArrival() {
+  var q = new URLSearchParams(window.location.search);
+  if (q.get('utm_source')) {
+    return { s: LPA_sourceClean(q.get('utm_source')), m: LPA_sourceClean(q.get('utm_medium')),
+      c: LPA_sourceClean(q.get('utm_campaign')), n: LPA_sourceClean(q.get('utm_content')), t: LPA_sourceClean(q.get('utm_term')) };
+  }
+  if (q.get('gclid')) return { s: 'google', m: 'cpc', c: '', n: '', t: '' };
+  var host = '';
+  try { host = new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, ''); } catch (e) { return null; }
+  if (!host || host === window.location.hostname.toLowerCase().replace(/^www\./, '') || /(^|\.)londonpetroacademy\.co\.uk$/.test(host)) return null;
+  if (/(^|\.)linkedin\.(com|android)$|^lnkd\.in$/.test(host)) return { s: 'linkedin', m: 'referral', c: '', n: '', t: '' };
+  var se = host.match(/(?:^|\.)(google|bing|duckduckgo|yahoo|ecosia)\./);
+  return se ? { s: se[1], m: 'organic', c: '', n: '', t: '' } : { s: LPA_sourceClean(host), m: 'referral', c: '', n: '', t: '' };
+}
+function LPA_sourceRead() {
+  try {
+    var r = JSON.parse(LPA_sourceStore().getItem(LPA_SOURCE_KEY)) || {};
+    var limit = Date.now() - Math.max(LPA_SOURCE_DAYS, 1) * 86400000;
+    ['first', 'latest'].forEach(function (k) { if (r[k] && !(r[k].d > limit)) delete r[k]; });
+    return r;
+  } catch (e) { return {}; }
+}
+function LPA_sourceRemember() {
+  try {
+    var a = LPA_sourceArrival();
+    if (!a) return;
+    a.d = Date.now();
+    var r = LPA_sourceRead();
+    if (!r.first) r.first = a;
+    r.latest = a;
+    LPA_sourceStore().setItem(LPA_SOURCE_KEY, JSON.stringify(r));
+  } catch (e) { /* storage blocked: forms still work, using this page's own address */ }
+}
+// The page address sent with every form: this page, plus the latest and first source.
+// Always under the 500 characters the form endpoints accept.
+function LPA_sourcePageUrl() {
+  var base = window.location.origin + window.location.pathname;
+  try {
+    var r = LPA_sourceRead();
+    var l = r.latest || LPA_sourceArrival();
+    if (!l) return base;
+    var u = base + '?utm_source=' + l.s + (l.m ? '&utm_medium=' + l.m : '') + (l.c ? '&utm_campaign=' + l.c : '') +
+      (l.n ? '&utm_content=' + l.n : '') + (l.t ? '&utm_term=' + l.t : '');
+    if (u.length > 480) u = base + '?utm_source=' + l.s;
+    var f = r.first;
+    if (f) {
+      var x = '&lpa_first=' + [f.s, f.m, f.c, f.n, new Date(f.d).toISOString().slice(0, 10)].join('~');
+      if ((u + x).length <= 480) u += x;
+    }
+    return u.length <= 480 ? u : base;
+  } catch (e) { return base; }
+}
+LPA_sourceRemember();
+
 // ── Global form submission helper (no-cors GET to avoid CORS preflight) ──
 async function lpaSubmit(payload) {
   var base = 'https://n8n.srv765009.hstgr.cloud/webhook/lpa-leads';
@@ -1125,7 +1194,7 @@ async function submitEnquiry(){
     course_category: course ? course.course_category : '',
     preferred_delivery_option: deliveryOption,
     lead_intent: leadIntent,
-    page_url: window.location.href,
+    page_url: LPA_sourcePageUrl(),
     submitted_at: new Date().toISOString(),
     turnstile_token: token,
     fax: fax ? fax.value : '',

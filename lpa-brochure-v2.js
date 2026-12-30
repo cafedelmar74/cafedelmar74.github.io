@@ -104,7 +104,7 @@
       course_id: o.courseId || '',
       course: o.course || '',
       pdf_url: o.pdfUrl || '',
-      page_url: window.location.href,
+      page_url: window.LPA_sourcePageUrl ? LPA_sourcePageUrl() : window.location.href,
       submitted_at: new Date().toISOString(),
       turnstile_token: token,
       // Honeypot. Hidden from humans; bots fill it and are rejected server-side.

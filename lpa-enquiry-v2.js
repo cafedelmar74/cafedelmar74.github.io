@@ -77,7 +77,7 @@
       course_category: o.course_category || 'Enquiry',
       preferred_delivery_option: (form.preferred_delivery_option && form.preferred_delivery_option.value || ''),
       lead_intent: (form.lead_intent && form.lead_intent.value || ''),
-      page_url: window.location.origin + window.location.pathname,
+      page_url: window.LPA_sourcePageUrl ? LPA_sourcePageUrl() : window.location.origin + window.location.pathname,
       submitted_at: new Date().toISOString(),
       turnstile_token: token,
       // Honeypot. Hidden from humans; bots fill it and are rejected server-side.

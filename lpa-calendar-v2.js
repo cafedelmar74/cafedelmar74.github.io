@@ -149,7 +149,7 @@
       organisation: d.organisation || '',
       calendar: d.calendar || '',
       variant: d.variant || '',
-      page_url: window.location.href.slice(0, 480),
+      page_url: window.LPA_sourcePageUrl ? LPA_sourcePageUrl() : window.location.href.slice(0, 480),
       fax: '', // honeypot field expected by the server
       form_rendered_at: renderedAt,
       submitted_at: new Date().toISOString(),

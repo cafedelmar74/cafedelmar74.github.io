@@ -239,7 +239,7 @@
       // A session-level duration (e.g. 2027 Scotland sessions) wins over the page default.
       course_duration: (typeof LPA_sessionDurationLabel === 'function' &&
         LPA_sessionDurationLabel(LPA_sessionById(sel.sessionId))) || o.courseDuration || '',
-      page_url: window.location.href,
+      page_url: window.LPA_sourcePageUrl ? LPA_sourcePageUrl() : window.location.href,
       submitted_at: new Date().toISOString(),
       turnstile_token: token,
       // Honeypot. Hidden from humans; bots fill it and are rejected server-side.
