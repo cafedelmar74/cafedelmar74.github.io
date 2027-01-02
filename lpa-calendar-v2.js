@@ -27,6 +27,30 @@
   var states = {};   // one Cloudflare check per form, keyed by submit button id
   var current = null;
 
+  /* Optional marketing opt-in. Unticked by default; the form works either way. */
+  function addConsent(btnId) {
+    var btn = document.getElementById(btnId);
+    if (!btn) return;
+    var anchor = btn;
+    if (anchor.parentNode.querySelector('.lpa-consent')) return;
+    var label = document.createElement('label');
+    label.className = 'lpa-consent';
+    label.style.cssText = 'display:flex;gap:10px;align-items:flex-start;margin:10px 0 12px;font-size:12px;line-height:1.5;color:#666;text-align:left;cursor:pointer;';
+    label.innerHTML = '<input type="checkbox" style="width:16px;height:16px;flex:0 0 16px;margin:1px 0 0;accent-color:#c8873a;">' +
+      '<span>Also email me London Petro Academy course dates, new programmes and industry updates. I can unsubscribe at any time. ' +
+      '<a href="/privacy-policy.html" target="_blank" style="color:#c8873a;">Privacy Policy</a></span>';
+    anchor.parentNode.insertBefore(label, anchor);
+  }
+  function consentGiven(btnId) {
+    var btn = document.getElementById(btnId);
+    var scope = btn && (btn.closest('[id$="Overlay"], [id$="Form"], [id$="FormArea"]') || btn.parentNode);
+    var box = scope && scope.querySelector('.lpa-consent input');
+    return !!(box && box.checked);
+  }
+  function initConsent() { addConsent('gateSubmit'); addConsent('calDlSubmit'); addConsent('virtualCalDlSubmit'); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initConsent);
+  else initConsent();
+
   function track(name, params) {
     try { if (window.LPA_track) window.LPA_track(name, params || {}); } catch (e) { /* analytics must never block */ }
   }
@@ -153,7 +177,8 @@
       fax: '', // honeypot field expected by the server
       form_rendered_at: renderedAt,
       submitted_at: new Date().toISOString(),
-      turnstile_token: tok
+      turnstile_token: tok,
+      marketing_consent: st ? consentGiven(st.btn.id) : false
     };
     var sent;
     if (!tok) {

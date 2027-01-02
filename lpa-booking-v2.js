@@ -49,6 +49,30 @@
     }
   });
 
+  /* Optional marketing opt-in. Unticked by default; the form works either way. */
+  function addConsent(btnId) {
+    var btn = document.getElementById(btnId);
+    if (!btn) return;
+    var anchor = btn.closest('.bk-captcha-row2') || btn;
+    if (anchor.parentNode.querySelector('.lpa-consent')) return;
+    var label = document.createElement('label');
+    label.className = 'lpa-consent';
+    label.style.cssText = 'display:flex;gap:10px;align-items:flex-start;margin:10px 0 12px;font-size:12px;line-height:1.5;color:#666;text-align:left;cursor:pointer;';
+    label.innerHTML = '<input type="checkbox" style="width:16px;height:16px;flex:0 0 16px;margin:1px 0 0;accent-color:#c8873a;">' +
+      '<span>Also email me London Petro Academy course dates, new programmes and industry updates. I can unsubscribe at any time. ' +
+      '<a href="/privacy-policy.html" target="_blank" style="color:#c8873a;">Privacy Policy</a></span>';
+    anchor.parentNode.insertBefore(label, anchor);
+  }
+  function consentGiven(btnId) {
+    var btn = document.getElementById(btnId);
+    var scope = btn && (btn.closest('[id$="Overlay"], [id$="Form"], [id$="FormArea"]') || btn.parentNode);
+    var box = scope && scope.querySelector('.lpa-consent input');
+    return !!(box && box.checked);
+  }
+  function initConsent() { addConsent('bkSB'); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initConsent);
+  else initConsent();
+
   function endpoint() {
     if (typeof LPA === 'undefined' || !LPA.booking_webhook) {
       throw new Error('LPA.booking_webhook is not configured');
@@ -250,7 +274,8 @@
       terms_accepted: !!(termsEl && termsEl.checked),
       terms_accepted_at: termsAcceptedAt || new Date().toISOString(),
       // How the visitor describes the booking (see bookingBasis above).
-      booking_basis: bookingBasis()
+      booking_basis: bookingBasis(),
+      marketing_consent: consentGiven(ids.sb || 'bkSB')
     };
 
     // Presentation-only context for the team email, built from the central

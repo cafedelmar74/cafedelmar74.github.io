@@ -29,6 +29,30 @@
     formRenderedAt = new Date().toISOString();
   };
 
+  /* Optional marketing opt-in. Unticked by default; the form works either way. */
+  function addConsent(btnId) {
+    var btn = document.getElementById(btnId);
+    if (!btn) return;
+    var anchor = btn.parentNode.querySelector('.cf-turnstile') || btn;
+    if (anchor.parentNode.querySelector('.lpa-consent')) return;
+    var label = document.createElement('label');
+    label.className = 'lpa-consent';
+    label.style.cssText = 'display:flex;gap:10px;align-items:flex-start;margin:10px 0 12px;font-size:12px;line-height:1.5;color:#666;text-align:left;cursor:pointer;';
+    label.innerHTML = '<input type="checkbox" style="width:16px;height:16px;flex:0 0 16px;margin:1px 0 0;accent-color:#c8873a;">' +
+      '<span>Also email me London Petro Academy course dates, new programmes and industry updates. I can unsubscribe at any time. ' +
+      '<a href="/privacy-policy.html" target="_blank" style="color:#c8873a;">Privacy Policy</a></span>';
+    anchor.parentNode.insertBefore(label, anchor);
+  }
+  function consentGiven(btnId) {
+    var btn = document.getElementById(btnId);
+    var scope = btn && (btn.closest('[id$="Overlay"], [id$="Form"], [id$="FormArea"]') || btn.parentNode);
+    var box = scope && scope.querySelector('.lpa-consent input');
+    return !!(box && box.checked);
+  }
+  function initConsent() { addConsent('brSB'); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initConsent);
+  else initConsent();
+
   function endpoint() {
     if (typeof LPA === 'undefined' || !LPA.brochure_webhook) {
       throw new Error('LPA.brochure_webhook is not configured');
@@ -109,7 +133,8 @@
       turnstile_token: token,
       // Honeypot. Hidden from humans; bots fill it and are rejected server-side.
       fax: val(ids.fax || 'brFax'),
-      form_rendered_at: formRenderedAt || new Date().toISOString()
+      form_rendered_at: formRenderedAt || new Date().toISOString(),
+      marketing_consent: consentGiven(ids.sb || 'brSB')
     };
     // Customer-facing email context, built from the central registry so it lists
     // ONLY sessions starting today or later. Pages carry no session-date
