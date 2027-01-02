@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Email updates | London Petro Academy</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;background:#0a0b0d;color:#e8e6e0;font-family:Barlow,Arial,sans-serif;text-align:center;}
+.card{max-width:480px;width:100%;box-sizing:border-box;padding:38px 28px;border:2px solid #e09a4a;border-radius:10px;background:#15120e;box-shadow:0 0 24px rgba(224,154,74,.45);}
+img{max-width:180px;height:auto;margin-bottom:20px;}
+h1{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:28px;color:#fff;margin:0 0 12px;}
+p{line-height:1.6;margin:0 0 22px;}
+button{font:inherit;font-size:16px;font-weight:700;padding:14px 28px;border:0;border-radius:4px;background:#f0ae5e;color:#14100a;cursor:pointer;}
+button[disabled]{opacity:.6;}
+button.second{display:block;margin:14px auto 0;background:transparent;border:1px solid #8a8f96;color:#e8e6e0;font-weight:500;font-size:14px;padding:12px 20px;}
+button[hidden]{display:none;}
+.note{display:block;margin-top:8px;font-size:13px;color:#a8a59e;}
+a{color:#f0ae5e;}
+</style>
+</head>
+<body>
+<main class="card">
+  <a href="/"><img src="logo-white.png" alt="London Petro Academy" width="180" height="40"></a>
+  <h1 id="title">Email updates</h1>
+  <p id="text" role="status">Loading…</p>
+  <button id="go" type="button" hidden></button>
+  <button id="all" type="button" class="second" hidden>Stop all marketing emails</button>
+  <span id="note" class="note" hidden>Booking emails and replies to your enquiries still reach you either way.</span>
+  <p style="margin:22px 0 0;font-size:13px;"><a href="/">Back to the website</a></p>
+</main>
+<script>
+(function () {
+  var ENDPOINT = 'https://n8n.srv765009.hstgr.cloud/webhook/lpa-subscribe-action';
+  var params = new URLSearchParams(location.hash.slice(1));
+  var token = params.get('t') || '';
+  var stop = params.get('a') === 'unsubscribe';
+  var title = document.getElementById('title');
+  var text = document.getElementById('text');
+  var go = document.getElementById('go');
+  var all = document.getElementById('all');
+  var note = document.getElementById('note');
+
+  function show(h, p) { title.textContent = h; text.textContent = p; }
+
+  if (!/^[a-f0-9]{32,96}$/.test(token)) {
+    show('Link not recognised', 'Please open the link in your email again, or write to info@londonpetroacademy.co.uk.');
+    return;
+  }
+  // A button, not an automatic action: email security scanners open links.
+  if (stop) { show('Unsubscribe', 'Choose which emails you would like to stop.'); go.textContent = 'Stop the newsletter'; all.hidden = false; note.hidden = false; }
+  else { show('One last step', 'Press the button to confirm your email address.'); go.textContent = 'Confirm my email'; }
+  go.hidden = false;
+
+  function send(action) {
+    go.disabled = all.disabled = true;
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: token, action: action })
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      go.hidden = all.hidden = note.hidden = true;
+      if (res.status === 'confirmed') show('You are subscribed', 'Thank you. We will send course dates and updates to your inbox.');
+      else if (res.status === 'unsubscribed') show('Newsletter stopped', 'You will not receive our newsletter any more.');
+      else if (res.status === 'unsubscribed_all') show('All marketing emails stopped', 'We will not send you any more marketing emails.');
+      else show('Link not recognised', 'This link no longer works. Please write to info@londonpetroacademy.co.uk.');
+    }).catch(function () {
+      go.disabled = all.disabled = false;
+      text.textContent = 'Sorry, that did not work. Please try again.';
+    });
+  }
+  go.addEventListener('click', function () { send(stop ? 'unsubscribe' : 'confirm'); });
+  all.addEventListener('click', function () { send('unsubscribe_all'); });
+})();
+</script>
+</body>
+</html>
